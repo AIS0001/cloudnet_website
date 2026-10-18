@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown, MessageCircle, MessageSquare, PhoneCall } from 'lucide-react'
 import mainLogo from '../assets/img/3840x2160logo-optimized.png'
-import LanguageSwitcher, { useLanguage } from './LanguageSwitcher'
+import LanguageSwitcher, { useMenuTranslator } from './LanguageSwitcher'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -11,10 +11,10 @@ const Navbar = () => {
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false)
   const [isMobileResourcesOpen, setIsMobileResourcesOpen] = useState(false)
   const location = useLocation()
+  const isDataVault = location.pathname === '/products/datavault'
   // The navbar carries hand-written Thai labels (and translate="no"), so
   // Google Translate doesn't mangle menu items or product names.
-  const isThai = useLanguage() === 'th'
-  const t = (en, th) => (isThai ? th : en)
+  const t = useMenuTranslator()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,7 +42,8 @@ const Navbar = () => {
     { path: '/products/navigo', label: 'Navigo' },
     { path: '/products/erp-solution', label: 'ERP Solution' },
     { path: '/products/cloudscreen', label: 'CloudScreen' },
-    { path: '/products/cloudeye', label: 'CloudEye' }
+    { path: '/products/cloudeye', label: 'CloudEye' },
+    { path: '/products/datavault', label: 'DataVault 360' }
   ]
 
   const hardwareSubmenu = [
@@ -95,32 +96,37 @@ const Navbar = () => {
                 <span>{t('Products', 'สินค้า')}</span>
                 <ChevronDown size={18} className="group-hover:rotate-180 transition-transform" />
               </button>
-              <div className="absolute left-0 mt-0 w-60 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
-                <span className="block px-4 pt-1 pb-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">{t('Software', 'ซอฟต์แวร์')}</span>
+              <div className="absolute left-0 mt-0 w-[30rem] bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-3 z-50">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <span className="block px-3 pt-1 pb-2 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100 mb-1">{t('Software', 'ซอฟต์แวร์')}</span>
                 {softwareSubmenu.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`block px-4 py-2.5 hover:bg-orange-50 hover:text-primary transition-colors ${
-                      location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`block px-3 py-2 rounded-md hover:bg-orange-50 hover:text-primary transition-colors ${
+                        location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
                 ))}
-                <div className="border-t border-gray-100 my-1.5" />
-                <span className="block px-4 pt-1 pb-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">{t('Hardware', 'ฮาร์ดแวร์')}</span>
+                  </div>
+                  <div>
+                    <span className="block px-3 pt-1 pb-2 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100 mb-1">{t('Hardware', 'ฮาร์ดแวร์')}</span>
                 {hardwareSubmenu.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`block px-4 py-2.5 hover:bg-orange-50 hover:text-primary transition-colors ${
-                      location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`block px-3 py-2 rounded-md hover:bg-orange-50 hover:text-primary transition-colors ${
+                        location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
                 ))}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -339,30 +345,45 @@ const Navbar = () => {
     </nav>
 
     <div translate="no" className="notranslate fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+      {isDataVault ? (
+        <a
+          href="https://wa.me/918679470007?text=Hello%20CloudNet%2C%20I%20am%20interested%20in%20DataVault%20360."
+          className="flex items-center gap-2 rounded-full bg-green-700 text-white shadow-lg px-4 py-3 hover:bg-green-800 transition-colors"
+          aria-label="Chat on WhatsApp India +91 86794 70007"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <MessageCircle size={18} />
+          <span className="text-sm font-semibold">WhatsApp India</span>
+        </a>
+      ) : (
+        <>
+          <a
+            href="https://wa.me/66948712350"
+            className="flex items-center gap-2 rounded-full bg-green-600 text-white shadow-lg px-4 py-3 hover:bg-green-700 transition-colors"
+            aria-label="Chat on WhatsApp"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <MessageCircle size={18} />
+            <span className="text-sm font-semibold">WhatsApp</span>
+          </a>
+          <a
+            href="https://line.me/R/ti/p/@540krqkm"
+            className="hidden md:flex items-center gap-2 rounded-full bg-emerald-500 text-white shadow-lg px-4 py-3 hover:bg-emerald-600 transition-colors"
+            aria-label="Chat on LINE"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <MessageSquare size={18} />
+            <span className="text-sm font-semibold">LINE</span>
+          </a>
+        </>
+      )}
       <a
-        href="https://wa.me/66948712350"
-        className="flex items-center gap-2 rounded-full bg-green-600 text-white shadow-lg px-4 py-3 hover:bg-green-700 transition-colors"
-        aria-label="Chat on WhatsApp"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <MessageCircle size={18} />
-        <span className="text-sm font-semibold">WhatsApp</span>
-      </a>
-      <a
-        href="https://line.me/R/ti/p/@540krqkm"
-        className="hidden md:flex items-center gap-2 rounded-full bg-emerald-500 text-white shadow-lg px-4 py-3 hover:bg-emerald-600 transition-colors"
-        aria-label="Chat on LINE"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <MessageSquare size={18} />
-        <span className="text-sm font-semibold">LINE</span>
-      </a>
-      <a
-        href="tel:+66948712350"
+        href={isDataVault ? 'tel:+918679470007' : 'tel:+66948712350'}
         className="hidden md:flex items-center gap-2 rounded-full bg-orange-600 text-white shadow-lg px-4 py-3 hover:bg-orange-700 transition-colors"
-        aria-label="Call +66 9487 12350"
+        aria-label={isDataVault ? 'Call +91 86794 70007' : 'Call +66 9487 12350'}
       >
         <PhoneCall size={18} />
         <span className="text-sm font-semibold">{t('Call', 'โทร')}</span>

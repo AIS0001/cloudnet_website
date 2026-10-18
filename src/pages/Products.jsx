@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import { ShoppingCart, Plane, Zap, Cloud, TrendingUp, ArrowRight, Music2, Lock, CreditCard, Sparkles, MonitorPlay, ScanEye } from 'lucide-react'
+import { ShoppingCart, Plane, Zap, Cloud, TrendingUp, ArrowRight, Music2, Lock, CreditCard, Sparkles, MonitorPlay, ScanEye, DatabaseBackup } from 'lucide-react'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackground'
 
@@ -117,6 +117,20 @@ const Products = () => {
       ],
       link: "/products/cloudeye",
       color: "from-orange-500 to-emerald-600"
+    },
+    {
+      icon: <DatabaseBackup size={60} />,
+      title: "DataVault 360",
+      description: "Automatic cloud backup for Tally and other business software, built for Indian businesses - with secure browser access to your data from anywhere.",
+      features: [
+        "Scheduled automatic Tally backups",
+        "Access your data from any browser",
+        "Two-way office and cloud sync",
+        "Separate secure login per customer",
+        "WhatsApp support: +91 86794 70007"
+      ],
+      link: "/products/datavault",
+      color: "from-orange-500 to-sky-600"
     },
     {
       icon: <ShoppingCart size={60} />,

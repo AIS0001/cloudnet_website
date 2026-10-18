@@ -31,9 +31,45 @@ const FlagTH = () => (
   </svg>
 )
 
+const FlagRU = () => (
+  <svg viewBox="0 0 30 20" className="w-6 h-4 rounded-sm shadow-sm shrink-0" aria-hidden="true">
+    <rect width="30" height="20" fill="#fff" />
+    <rect y="6.67" width="30" height="6.67" fill="#0039A6" />
+    <rect y="13.33" width="30" height="6.67" fill="#D52B1E" />
+  </svg>
+)
+
+const FlagCN = () => (
+  <svg viewBox="0 0 30 20" className="w-6 h-4 rounded-sm shadow-sm shrink-0" aria-hidden="true">
+    <rect width="30" height="20" fill="#DE2910" />
+    <polygon fill="#FFDE00" points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.5 7.3,9.2 5,7.5 2.7,9.2 3.6,6.5 1.3,4.9 4.1,4.9" />
+    <g fill="#FFDE00">
+      <circle cx="10" cy="2.6" r="0.75" /><circle cx="12" cy="4.6" r="0.75" />
+      <circle cx="12" cy="7.4" r="0.75" /><circle cx="10" cy="9.4" r="0.75" />
+    </g>
+  </svg>
+)
+
+const FlagKR = () => (
+  <svg viewBox="0 0 30 20" className="w-6 h-4 rounded-sm shadow-sm shrink-0" aria-hidden="true">
+    <rect width="30" height="20" fill="#fff" />
+    <path d="M10.5,10 a4.5,4.5 0 0 1 9,0 z" fill="#CD2E3A" />
+    <path d="M10.5,10 a4.5,4.5 0 0 0 9,0 z" fill="#0047A0" />
+    <g stroke="#000" strokeWidth="0.9">
+      <path d="M3,3.5 l3,-1.5 M3.2,5 l3,-1.5 M3.4,6.5 l3,-1.5" />
+      <path d="M24,2 l3,1.5 M24,3.6 l3,1.5 M24,5.2 l3,1.5" />
+      <path d="M3,14 l3,1.5 M3,15.6 l3,1.5 M3,17.2 l3,1.5" />
+      <path d="M24,15.5 l3,-1.5 M24,17 l3,-1.5 M24,18.5 l3,-1.5" />
+    </g>
+  </svg>
+)
+
 export const LANGUAGES = [
   { code: 'en', label: 'English', short: 'EN', Flag: FlagGB },
   { code: 'th', label: 'ไทย', short: 'TH', Flag: FlagTH },
+  { code: 'ru', label: 'Русский', short: 'RU', Flag: FlagRU },
+  { code: 'zh-CN', label: '简体中文', short: 'ZH', Flag: FlagCN },
+  { code: 'ko', label: '한국어', short: 'KO', Flag: FlagKR },
 ]
 
 export const readLanguage = () => {
@@ -83,6 +119,51 @@ export const useLanguage = () => {
     return () => window.removeEventListener(LANGUAGE_EVENT, update)
   }, [])
   return language
+}
+
+// Hand-written menu labels for the navbar (it is marked translate="no" so
+// Google Translate doesn't mangle product names). Keyed by the English text;
+// Thai is passed inline at each call site, so only the other languages live here.
+const MENU_TRANSLATIONS = {
+  ru: {
+    'Home': 'Главная', 'About': 'О нас', 'Services': 'Услуги', 'Case Studies': 'Кейсы',
+    'Products': 'Продукты', 'Software': 'Программы', 'Hardware': 'Оборудование',
+    'POS Machine': 'POS-терминал', 'Kiosk Machine': 'Киоск самообслуживания',
+    'Access Gate System': 'Система контроля доступа', 'Printer': 'Принтер',
+    'Thermal Paper': 'Термобумага', 'Barcode Scanner': 'Сканер штрихкодов',
+    'Resources': 'Ресурсы', 'Food Cost Calculator': 'Калькулятор себестоимости блюд',
+    'Profit & Loss Calculator': 'Калькулятор прибыли и убытков', 'Jobs/Vacancy': 'Вакансии',
+    'Contact': 'Контакты', 'Get Started': 'Начать', 'Call': 'Звонок',
+  },
+  'zh-CN': {
+    'Home': '首页', 'About': '关于我们', 'Services': '服务', 'Case Studies': '案例',
+    'Products': '产品', 'Software': '软件', 'Hardware': '硬件',
+    'POS Machine': 'POS 收银机', 'Kiosk Machine': '自助服务终端',
+    'Access Gate System': '门禁系统', 'Printer': '打印机',
+    'Thermal Paper': '热敏纸', 'Barcode Scanner': '条码扫描器',
+    'Resources': '资源', 'Food Cost Calculator': '食品成本计算器',
+    'Profit & Loss Calculator': '损益计算器', 'Jobs/Vacancy': '招聘',
+    'Contact': '联系我们', 'Get Started': '立即开始', 'Call': '致电',
+  },
+  ko: {
+    'Home': '홈', 'About': '회사 소개', 'Services': '서비스', 'Case Studies': '사례 연구',
+    'Products': '제품', 'Software': '소프트웨어', 'Hardware': '하드웨어',
+    'POS Machine': 'POS 단말기', 'Kiosk Machine': '키오스크',
+    'Access Gate System': '출입 통제 시스템', 'Printer': '프린터',
+    'Thermal Paper': '감열지', 'Barcode Scanner': '바코드 스캐너',
+    'Resources': '리소스', 'Food Cost Calculator': '식자재 원가 계산기',
+    'Profit & Loss Calculator': '손익 계산기', 'Jobs/Vacancy': '채용',
+    'Contact': '문의하기', 'Get Started': '시작하기', 'Call': '전화',
+  },
+}
+
+// Returns a translator: t(english, thai) -> text in the current language.
+export const useMenuTranslator = () => {
+  const language = useLanguage()
+  return (en, th) => {
+    if (language === 'th') return th
+    return MENU_TRANSLATIONS[language]?.[en] ?? en
+  }
 }
 
 const applyLanguage = (code) => {
@@ -153,7 +234,7 @@ const LanguageSwitcher = ({ variant = 'dark' }) => {
       {isOpen && (
         <ul
           role="listbox"
-          className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-xl py-1 z-50"
+          className="absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-xl py-1 z-50"
         >
           {LANGUAGES.map(({ code, label, Flag }) => (
             <li key={code}>

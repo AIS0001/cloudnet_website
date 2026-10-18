@@ -1,7 +1,16 @@
 import { Helmet } from 'react-helmet-async'
-import { Code2, Globe, Smartphone, Database, Cloud, Shield, Cpu, Palette, ArrowRight, CheckCircle2, Zap, Layers } from 'lucide-react'
+import { Code2, Globe, Smartphone, Database, Cloud, Shield, Cpu, Palette, ArrowRight, CheckCircle2, Zap, Layers, Server } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ScrollReveal from '../components/animations/ScrollReveal'
+import Scroll3DImage from '../components/animations/Scroll3DImage'
+import imgCustom from '../assets/img/services/custom-software.jpg'
+import imgWeb from '../assets/img/services/web-development.jpg'
+import imgMobile from '../assets/img/services/mobile-apps.jpg'
+import imgCloud from '../assets/img/services/cloud.jpg'
+import imgData from '../assets/img/services/data-analytics.jpg'
+import imgSecurity from '../assets/img/services/cybersecurity.jpg'
+import imgAI from '../assets/img/services/ai-ml.jpg'
+import imgUIUX from '../assets/img/services/ui-ux.jpg'
 
 const Services = () => {
   const services = [
@@ -15,7 +24,7 @@ const Services = () => {
         "API Development & Integration",
         "Microservices Architecture"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgCustom
     },
     {
       icon: <Globe size={50} />,
@@ -27,7 +36,7 @@ const Services = () => {
         "Progressive Web Apps (PWA)",
         "CMS Development"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgWeb
     },
     {
       icon: <Smartphone size={50} />,
@@ -39,7 +48,7 @@ const Services = () => {
         "Flutter Applications",
         "App Store Optimization"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgMobile
     },
     {
       icon: <Cloud size={50} />,
@@ -51,7 +60,7 @@ const Services = () => {
         "DevOps & CI/CD",
         "Serverless Architecture"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgCloud
     },
     {
       icon: <Database size={50} />,
@@ -63,7 +72,7 @@ const Services = () => {
         "Machine Learning Integration",
         "Real-time Analytics"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgData
     },
     {
       icon: <Shield size={50} />,
@@ -75,7 +84,7 @@ const Services = () => {
         "Compliance Management",
         "Security Monitoring"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgSecurity
     },
     {
       icon: <Cpu size={50} />,
@@ -87,7 +96,7 @@ const Services = () => {
         "Predictive Analytics",
         "AI-powered Automation"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgAI
     },
     {
       icon: <Palette size={50} />,
@@ -99,7 +108,7 @@ const Services = () => {
         "Design Systems",
         "Brand Identity Design"
       ],
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
+      image: imgUIUX
     }
   ]
 
@@ -174,8 +183,33 @@ const Services = () => {
         <meta property="og:description" content="Professional software development and IT solutions for your business." />
         <meta property="og:url" content="https://www.cloudnetsoftwares.com/services" />
       </Helmet>
+      {/* Floating shortcut (left side) */}
+      <Link
+        to="/services/private-server"
+        aria-label="Private Server Setup"
+        className="fixed left-0 top-1/2 -translate-y-1/2 z-40 flex items-center gap-2 bg-gray-900 hover:bg-primary text-white pl-3 pr-4 py-3 rounded-r-full shadow-xl border border-l-0 border-primary/60 transition-colors group"
+      >
+        <span className="relative flex w-9 h-9 items-center justify-center rounded-full bg-primary group-hover:bg-white group-hover:text-primary">
+          <Server size={20} />
+          <span className="absolute inset-0 rounded-full bg-primary/60 animate-ping group-hover:hidden" />
+        </span>
+        <span className="hidden sm:block text-sm font-semibold leading-tight">Private Server<br /><span className="text-xs font-normal text-orange-200 group-hover:text-white">Setup for your office</span></span>
+      </Link>
+
+      {/* Top announcement strip */}
+      <Link
+        to="/services/private-server"
+        className="block pt-[88px] md:pt-[96px] bg-gray-900 hover:bg-gray-800 transition-colors text-white"
+      >
+        <div className="container mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm md:text-base">
+          <span className="inline-flex items-center gap-2 bg-primary text-white text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full"><Server size={14} /> New</span>
+          <span>Own your data: we set up a <strong>private server in your office</strong> with access from anywhere.</span>
+          <span className="inline-flex items-center gap-1 text-orange-300 font-semibold">View details <ArrowRight size={16} /></span>
+        </div>
+      </Link>
+
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-orange-50 to-white">
+      <section className="pt-16 pb-20 bg-gradient-to-br from-orange-50 to-white">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
@@ -203,6 +237,31 @@ const Services = () => {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Featured: Private Server */}
+      <section className="py-12 bg-white">
+        <div className="container mx-auto px-4">
+          <Link
+            to="/services/private-server"
+            className="group relative block overflow-hidden rounded-2xl bg-gray-900 p-8 md:p-10 shadow-xl hover:shadow-2xl transition-shadow"
+          >
+            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_85%_30%,#f97316_0,transparent_45%)]" />
+            <div className="relative flex flex-col md:flex-row md:items-center gap-6">
+              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center text-white flex-shrink-0">
+                <Server size={34} />
+              </div>
+              <div className="flex-1">
+                <span className="text-orange-300 text-sm font-semibold uppercase tracking-wider">Featured Service</span>
+                <h2 className="text-2xl md:text-3xl font-bold text-white mt-1 mb-2">Private Server Setup for Your Office</h2>
+                <p className="text-gray-300">We install your own secure server in your office, so you own your data and can access it from anywhere. See the full step-by-step plan.</p>
+              </div>
+              <span className="inline-flex items-center gap-2 bg-primary text-white font-semibold py-3 px-6 rounded-lg group-hover:bg-primary-600 transition-colors">
+                Learn More <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
@@ -268,11 +327,7 @@ const Services = () => {
                   </div>
                 </div>
                 <div className={index % 2 === 1 ? 'md:order-1' : ''}>
-                  <img 
-                    src={service.image} 
-                    alt={service.title}
-                    className="rounded-xl shadow-lg w-full h-96 object-cover"
-                  />
+                  <Scroll3DImage src={service.image} alt={service.title} side={index % 2 === 1 ? 'left' : 'right'} />
                 </div>
               </div>
             ))}

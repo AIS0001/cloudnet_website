@@ -38,6 +38,8 @@ const ProfitLossCalculator = lazy(() => import('./pages/ProfitLossCalculator'))
 const CloudScreen = lazy(() => import('./pages/CloudScreen'))
 const ClarioAI = lazy(() => import('./pages/ClarioAI'))
 const CloudEye = lazy(() => import('./pages/CloudEye'))
+const DataVault = lazy(() => import('./pages/DataVault'))
+const PrivateServer = lazy(() => import('./pages/PrivateServer'))
 
 const StaffLogin = lazy(() => import('./pages/staff/StaffLogin'))
 const StaffDashboard = lazy(() => import('./pages/staff/StaffDashboard'))
@@ -69,6 +71,7 @@ const AnimatedRoutes = () => {
         <Route path="/" element={page(<Home />)} />
         <Route path="/about" element={page(<About />)} />
         <Route path="/services" element={page(<Services />)} />
+        <Route path="/services/private-server" element={page(<PrivateServer />)} />
         <Route path="/portfolio" element={page(<Portfolio />)} />
         <Route path="/jobs-vacancy" element={page(<JobsVacancy />)} />
         <Route path="/contact" element={page(<Contact />)} />
@@ -84,6 +87,7 @@ const AnimatedRoutes = () => {
         <Route path="/products/access-gate-system" element={page(<AccessGateSystem />)} />
         <Route path="/products/cloudscreen" element={page(<CloudScreen />)} />
         <Route path="/products/cloudeye" element={page(<CloudEye />)} />
+        <Route path="/products/datavault" element={page(<DataVault />)} />
         <Route path="/clario-ai" element={page(<ClarioAI />)} />
         <Route path="/resources/food-cost-calculator" element={page(<FoodCostCalculator />)} />
         <Route path="/resources/profit-loss-calculator" element={page(<ProfitLossCalculator />)} />
