@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Search, X, Save, MessageCircle } from 'lucide-react'
+import { Search, X, Save, MessageCircle, FileDown } from 'lucide-react'
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable'
 import StaffLayout from '../../components/staff/StaffLayout'
 import Pagination from '../../components/staff/Pagination'
 import { apiFetch } from '../../lib/apiClient'
@@ -167,7 +169,47 @@ const FollowUps = () => {
   }
   useEffect(() => { load() }, [search, stage, dueOnly, page])
 
-  const isDue = (c) => c.nextFollowUp && c.nextFollowUp <= today()
+  const isDue = (c) => c.leadStage !== 'lost' && c.nextFollowUp && c.nextFollowUp <= today()
+
+  // Daily call sheet: every due / overdue lead (lost excluded), honouring the search and stage filters.
+  const [exporting, setExporting] = useState(false)
+  const exportPdf = async () => {
+    setExporting(true)
+    setError('')
+    try {
+      const rows = []
+      for (let p = 1; p <= 50; p++) {
+        const q = new URLSearchParams({ due: '1', page: String(p), pageSize: '100' })
+        if (search) q.set('search', search)
+        if (stage) q.set('stage', stage)
+        const r = await apiFetch(`/follow-ups?${q.toString()}`, { auth: true })
+        const list = (r.customers || []).filter((c) => c.leadStage !== 'lost')
+        rows.push(...list)
+        if ((r.customers || []).length < 100) break
+      }
+      const doc = new jsPDF({ orientation: 'landscape' })
+      doc.setFontSize(16)
+      doc.text(`Follow-up Call List - ${today()}`, 14, 15)
+      doc.setFontSize(10)
+      doc.text(`${rows.length} lead${rows.length === 1 ? '' : 's'} due or overdue`, 14, 21)
+      autoTable(doc, {
+        startY: 26,
+        head: [['#', 'Name', 'Company', 'Phone', 'Stage', 'Next Follow-up', 'Last Note', 'Outcome']],
+        body: rows.map((c, i) => [
+          i + 1, c.name, c.companyName || '-', c.phone || '-', label(c.leadStage),
+          `${c.nextFollowUp}${c.nextFollowUp < today() ? ' (overdue)' : ''}`, c.lastNote || '-', ''
+        ]),
+        styles: { fontSize: 8, cellPadding: 2, minCellHeight: 9 },
+        headStyles: { fillColor: [249, 115, 22] },
+        columnStyles: { 0: { cellWidth: 8 }, 6: { cellWidth: 70 }, 7: { cellWidth: 40 } }
+      })
+      doc.save(`call-list-${today()}.pdf`)
+    } catch (err) {
+      setError(err.message || 'Failed to export PDF.')
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <StaffLayout title="Follow Ups">
@@ -186,6 +228,10 @@ const FollowUps = () => {
         <label className="inline-flex items-center gap-2 text-sm text-gray-700">
           <input type="checkbox" checked={dueOnly} onChange={(e) => { setPage(1); setDueOnly(e.target.checked) }} /> Due / overdue only
         </label>
+        <button
+          type="button" onClick={exportPdf} disabled={exporting}
+          className="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-4 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-60"
+        ><FileDown size={18} /> {exporting ? 'Exporting...' : 'Export PDF'}</button>
       </div>
 
       {error && <div className="bg-red-50 border-2 border-red-500 rounded-xl p-4 mb-4 text-red-700 text-sm">{error}</div>}

@@ -7,27 +7,35 @@ import { apiFetch } from '../../lib/apiClient'
 const cards = [
   {
     to: '/staff/customers/new',
-    icon: <UserPlus size={28} />,
+    icon: <UserPlus size={22} />,
     title: 'Add Customer',
-    description: 'Collect a new lead\'s contact details in the field.'
+    description: 'Collect a new lead\'s contact details in the field.',
+    tint: 'bg-orange-500 hover:bg-orange-600',
+    iconTint: 'bg-white/20 text-white'
   },
   {
     to: '/staff/orders/new',
-    icon: <ShoppingCart size={28} />,
+    icon: <ShoppingCart size={22} />,
     title: 'Place Order',
-    description: 'Record what a customer wants to buy (paper roll, POS machine, etc.).'
+    description: 'Record what a customer wants to buy (paper roll, POS machine, etc.).',
+    tint: 'bg-blue-500 hover:bg-blue-600',
+    iconTint: 'bg-white/20 text-white'
   },
   {
     to: '/staff/customers',
-    icon: <Users size={28} />,
+    icon: <Users size={22} />,
     title: 'View Customers',
-    description: 'Browse everyone collected so far.'
+    description: 'Browse everyone collected so far.',
+    tint: 'bg-green-500 hover:bg-green-600',
+    iconTint: 'bg-white/20 text-white'
   },
   {
     to: '/staff/orders',
-    icon: <ClipboardList size={28} />,
+    icon: <ClipboardList size={22} />,
     title: 'View Orders',
-    description: 'Track orders placed by the whole team.'
+    description: 'Track orders placed by the whole team.',
+    tint: 'bg-purple-500 hover:bg-purple-600',
+    iconTint: 'bg-white/20 text-white'
   }
 ]
 
@@ -43,7 +51,12 @@ const DueFollowUps = () => {
 
   useEffect(() => {
     apiFetch(`/follow-ups?due=1&page=1&pageSize=${DUE_LIMIT}`, { auth: true })
-      .then((r) => { setCustomers(r.customers || []); setTotal(r.total || 0) })
+      .then((r) => {
+        const list = r.customers || []
+        const lost = list.filter((c) => c.leadStage === 'lost').length
+        setCustomers(list.filter((c) => c.leadStage !== 'lost'))
+        setTotal(Math.max(0, (r.total || 0) - lost))
+      })
       .catch((err) => setError(err.message || 'Failed to load follow-ups.'))
       .finally(() => setLoading(false))
   }, [])
@@ -96,18 +109,18 @@ const DueFollowUps = () => {
 
 const StaffDashboard = () => (
   <StaffLayout title="Dashboard">
-    <div className="grid sm:grid-cols-2 gap-6">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {cards.map((card) => (
         <Link
           key={card.to}
           to={card.to}
-          className="bg-white border-2 border-gray-100 rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all duration-300 group"
+          className={`rounded-xl p-4 text-white shadow hover:shadow-lg transition-all duration-300 ${card.tint}`}
         >
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-orange-100 text-primary rounded-full mb-4 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full mb-3 ${card.iconTint}`}>
             {card.icon}
           </div>
-          <h3 className="text-lg font-semibold mb-1">{card.title}</h3>
-          <p className="text-gray-600 text-sm">{card.description}</p>
+          <h3 className="text-base font-semibold mb-0.5">{card.title}</h3>
+          <p className="text-white/90 text-xs leading-snug">{card.description}</p>
         </Link>
       ))}
     </div>

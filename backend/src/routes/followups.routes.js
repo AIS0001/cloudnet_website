@@ -23,7 +23,7 @@ router.get('/', async (req, res, next) => {
     const params = []
     if (req.staff.role !== 'admin') { conditions.push('c.collected_by = ?'); params.push(req.staff.id) }
     if (STAGES.includes(stage)) { conditions.push('c.lead_stage = ?'); params.push(stage) }
-    if (req.query.due === '1') conditions.push('c.next_follow_up IS NOT NULL AND c.next_follow_up <= CURDATE()')
+    if (req.query.due === '1') conditions.push('c.next_follow_up IS NOT NULL AND c.next_follow_up <= CURDATE() AND c.lead_stage <> \'lost\'')
     if (search) {
       conditions.push('(c.name LIKE ? OR c.company_name LIKE ? OR c.phone LIKE ?)')
       params.push(...Array(3).fill(`%${search}%`))
