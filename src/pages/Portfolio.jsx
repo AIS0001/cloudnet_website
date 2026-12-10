@@ -25,22 +25,22 @@ const CaseStudies = () => {
     {
       id: 1,
       category: 'restaurant',
-      title: 'ChefMate POS Implementation',
+      title: 'Restaurant POS Implementation',
       subtitle: 'Multi-Location Restaurant Chain',
       client: 'Urban Dining Group',
       industry: 'Food & Beverage',
       duration: '3 months',
       challenge: 'A growing restaurant chain with 15 locations was struggling with manual billing, inventory tracking, and lack of real-time visibility across all branches. They were losing revenue due to stock management issues and couldn\'t analyze sales performance effectively.',
-      solution: 'We implemented ChefMate POS across all 15 locations with cloud synchronization. Automated inventory management, centralized reporting dashboard, and integrated payment processing.',
+      solution: 'We implemented our cloud POS across all 15 locations with cloud synchronization. Automated inventory management, centralized reporting dashboard, and integrated payment processing.',
       results: [
         { metric: '40%', description: 'Increase in operational efficiency' },
         { metric: '25%', description: 'Reduction in food waste' },
         { metric: '15%', description: 'Increase in average transaction value' },
         { metric: '99.8%', description: 'System uptime' }
       ],
-      technologies: ['ChefMate POS', 'Cloud Infrastructure', 'Real-time Analytics', 'Mobile Access'],
+      technologies: ['Cloud POS', 'Cloud Infrastructure', 'Real-time Analytics', 'Mobile Access'],
       testimonial: {
-        text: 'The implementation of ChefMate POS transformed our operations. We now have complete visibility across all locations and our staff spends less time on admin tasks.',
+        text: 'The implementation of the new POS system transformed our operations. We now have complete visibility across all locations and our staff spends less time on admin tasks.',
         author: 'Rajesh Kumar',
         role: 'Operations Manager, Urban Dining Group'
       },
@@ -103,16 +103,16 @@ const CaseStudies = () => {
       industry: 'Food & Beverage',
       duration: '2.5 months',
       challenge: 'Rapid expansion of quick-service restaurants. Manual order management was slowing service. No data on best-selling items or peak hours. Inconsistent experience across locations.',
-      solution: 'ChefMate POS with intuitive interface for fast operations. Kitchen display system (KDS) for efficient order management. Predictive analytics for inventory and staffing.',
+      solution: 'Cloud POS with an intuitive interface for fast operations. Kitchen display system (KDS) for efficient order management. Predictive analytics for inventory and staffing.',
       results: [
         { metric: '33%', description: 'Reduction in order processing time' },
         { metric: '28%', description: 'Increase in daily transactions' },
         { metric: '20%', description: 'Improvement in food consistency' },
         { metric: '12%', description: 'Increase in customer satisfaction' }
       ],
-      technologies: ['ChefMate POS', 'Kitchen Display System', 'Predictive Analytics', 'Cloud Sync'],
+      technologies: ['Cloud POS', 'Kitchen Display System', 'Predictive Analytics', 'Cloud Sync'],
       testimonial: {
-        text: 'The speed and reliability of ChefMate POS enabled us to expand from 5 to 20 locations in one year without operational issues.',
+        text: 'The speed and reliability of the POS system enabled us to expand from 5 to 20 locations in one year without operational issues.',
         author: 'Prakash Singh',
         role: 'CEO, FreshBite Restaurants'
       },
@@ -145,20 +145,20 @@ const CaseStudies = () => {
     {
       id: 6,
       category: 'restaurant',
-      title: 'Kiosk by ChefMate POS',
+      title: 'Self-Order Kiosk',
       subtitle: 'Self-Order & Queue Management System',
       client: 'FastFood Express',
       industry: 'Food & Beverage',
       duration: '2 months',
       challenge: 'Long queues during peak hours deterred customers. High labor costs due to manual order taking and payment processing. Limited ordering channels frustrated customers. Staff overwhelmed with back-and-forth communication.',
-      solution: 'Deployed Kiosk by ChefMate POS - an intelligent self-order system with queue management, multiple payment options, and integration with kitchen display system. Customers order at interactive kiosks or phones, reducing wait times and improving accuracy.',
+      solution: 'Deployed a self-order kiosk - an intelligent self-order system with queue management, multiple payment options, and integration with kitchen display system. Customers order at interactive kiosks or phones, reducing wait times and improving accuracy.',
       results: [
         { metric: '65%', description: 'Reduction in average wait time' },
         { metric: '38%', description: 'Decrease in order errors' },
         { metric: '45%', description: 'Reduction in labor costs' },
         { metric: '58%', description: 'Increase in customer throughput' }
       ],
-      technologies: ['Kiosk by ChefMate', 'Self-Order System', 'Queue Management', 'Multi-Payment', 'KDS Integration'],
+      technologies: ['Self-Order Kiosk', 'Self-Order System', 'Queue Management', 'Multi-Payment', 'KDS Integration'],
       testimonial: {
         text: 'The Kiosk system completely transformed our operations. Customers love the speed and convenience, and our staff can focus on quality. During rush hours, we can now handle 3x more orders than before.',
         author: 'Amit Patel',
@@ -232,7 +232,7 @@ const CaseStudies = () => {
     <div>
       <Helmet>
         <title>Case Studies - CloudNet Softwares | Success Stories</title>
-        <meta name="description" content="Explore our case studies showcasing successful implementations of ChefMate POS and CloudNet ERP. Real results from real clients across restaurant, retail, and enterprise sectors." />
+        <meta name="description" content="Explore our case studies showcasing successful implementations of CloudNet POS and ERP solutions. Real results from real clients across restaurant, retail, and enterprise sectors." />
         <meta name="keywords" content="case studies, success stories, POS implementation, ERP solutions, client results, restaurant management" />
         <link rel="canonical" href="https://www.cloudnetsoftwares.com/portfolio" />
         <meta property="og:title" content="Case Studies - CloudNet Softwares" />
@@ -463,13 +463,13 @@ const CaseStudies = () => {
                   Our Solutions
                 </h3>
                 <div className="space-y-3">
-                  <a href="/products/restaurant-pos" className="flex items-center gap-3 p-3 bg-white rounded-lg hover:bg-orange-100 hover:shadow-md transition-all group">
+                  <a href="/products/nightpulse" className="flex items-center gap-3 p-3 bg-white rounded-lg hover:bg-orange-100 hover:shadow-md transition-all group">
                     <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white flex-shrink-0">
                       🍽️
                     </div>
                     <div className="flex-1">
-                      <p className="font-semibold text-gray-900 group-hover:text-orange-600">ChefMate POS</p>
-                      <p className="text-xs text-gray-600">Restaurant Management</p>
+                      <p className="font-semibold text-gray-900 group-hover:text-orange-600">NightPulse POS</p>
+                      <p className="text-xs text-gray-600">Restaurant, Bar &amp; Club POS</p>
                     </div>
                     <ChevronDown size={18} className="text-orange-600 transform -rotate-90" />
                   </a>

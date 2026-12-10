@@ -14,7 +14,6 @@ export const BUSINESS_TYPES = [
 ]
 
 export const SOFTWARE_OPTIONS = [
-  'Restaurant POS',
   'NightPulse',
   'Navigo',
   'POS Machine',

@@ -7,20 +7,6 @@ import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackgroun
 const Products = () => {
   const products = [
     {
-      icon: <ShoppingCart size={60} />,
-      title: "Restaurant POS",
-      description: "The world's leading cloud-based restaurant point of sale system. Build to support restaurants grow and scale with flexibility and security.",
-      features: [
-        "Cloud-based open API framework",
-        "200+ integration partners",
-        "Real-time information at fingertips",
-        "Intuitive ordering interface",
-        "Instant kitchen communication"
-      ],
-      link: "/products/restaurant-pos",
-      color: "from-orange-400 to-orange-600"
-    },
-    {
       icon: <Music2 size={60} />,
       title: "NightPulse",
       description: "Cloud-based POS built for cafes, restaurants, bars, clubs, and karaoke (Kayotee) venues - from a single small outlet to a multi-location chain.",
@@ -152,7 +138,7 @@ const Products = () => {
     <div>
       <Helmet>
         <title>Products - CloudNet Softwares | POS, ERP & Access Solutions</title>
-        <meta name="description" content="Explore CloudNet Softwares products including Restaurant POS, NightPulse, Navigo travel agent software, CloudNet ERP, Access Gate System, POS Machine, and Kiosk Machine - one connected ecosystem." />
+        <meta name="description" content="Explore CloudNet Softwares products including NightPulse POS, Navigo travel agent software, CloudNet ERP, Access Gate System, POS Machine, and Kiosk Machine - one connected ecosystem." />
         <meta name="keywords" content="POS system, ERP software, restaurant POS, NightPulse, access gate system, POS machine, kiosk machine, inventory management, business solutions, cloud-based" />
         <link rel="canonical" href="https://www.cloudnetsoftwares.com/products" />
         <meta property="og:title" content="Our Products - CloudNet Softwares" />

@@ -7,7 +7,7 @@ import { apiFetch } from '../../lib/apiClient'
 const PRODUCT_SUGGESTIONS = [
   'Paper Roll',
   'POS Machine',
-  'Restaurant POS',
+  'NightPulse',
   'ERP Solution',
   'Printer',
   'Kiosk Machine',

@@ -3,7 +3,7 @@ import { ShoppingCart, Music2, Database, Lock, Server } from 'lucide-react'
 import AnimatedCounter from '../animations/AnimatedCounter'
 
 const SOURCES = [
-  { icon: ShoppingCart, label: 'Restaurant POS', data: 'Sales & order data' },
+  { icon: ShoppingCart, label: 'POS Machine', data: 'Sales & order data' },
   { icon: Music2, label: 'NightPulse', data: 'Venue & Kayotee data' },
   { icon: Database, label: 'ERP Solution', data: 'Inventory & finance data' },
   { icon: Lock, label: 'Access Gate System', data: 'Access & entry data' }

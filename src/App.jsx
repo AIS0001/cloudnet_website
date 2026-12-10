@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { HelmetProvider } from 'react-helmet-async'
 import Navbar from './components/Navbar'
@@ -11,6 +11,7 @@ import QuickLinksWidget from './components/QuickLinksWidget'
 import MusicToggle from './components/MusicToggle'
 import { StaffAuthProvider } from './context/StaffAuthContext'
 import ProtectedStaffRoute from './components/staff/ProtectedStaffRoute'
+import { webEnabled } from './lib/webApi'
 
 // Route-level code splitting: only the homepage (and its animation
 // components) load eagerly. Every other page is fetched on demand,
@@ -21,7 +22,6 @@ const Services = lazy(() => import('./pages/Services'))
 const Portfolio = lazy(() => import('./pages/Portfolio'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Products = lazy(() => import('./pages/Products'))
-const RestaurantPOS = lazy(() => import('./pages/RestaurantPOS'))
 const NightPulse = lazy(() => import('./pages/NightPulse'))
 const Navigo = lazy(() => import('./pages/Navigo'))
 const ERPSolution = lazy(() => import('./pages/ERPSolution'))
@@ -40,6 +40,9 @@ const ClarioAI = lazy(() => import('./pages/ClarioAI'))
 const CloudEye = lazy(() => import('./pages/CloudEye'))
 const DataVault = lazy(() => import('./pages/DataVault'))
 const PrivateServer = lazy(() => import('./pages/PrivateServer'))
+
+// Admin panel features (SEO, FAQs, visitor tracking, chat). Only loaded when VITE_WEB_API_URL is set.
+const WebExtras = lazy(() => import('./components/web/WebExtras'))
 
 const StaffLogin = lazy(() => import('./pages/staff/StaffLogin'))
 const StaffDashboard = lazy(() => import('./pages/staff/StaffDashboard'))
@@ -76,7 +79,8 @@ const AnimatedRoutes = () => {
         <Route path="/jobs-vacancy" element={page(<JobsVacancy />)} />
         <Route path="/contact" element={page(<Contact />)} />
         <Route path="/products" element={page(<Products />)} />
-        <Route path="/products/restaurant-pos" element={page(<RestaurantPOS />)} />
+        {/* ChefMate POS was retired: old links and search results go to NightPulse. */}
+        <Route path="/products/restaurant-pos" element={<Navigate to="/products/nightpulse" replace />} />
         <Route path="/products/nightpulse" element={page(<NightPulse />)} />
         <Route path="/products/navigo" element={page(<Navigo />)} />
         <Route path="/products/erp-solution" element={page(<ERPSolution />)} />
@@ -123,6 +127,11 @@ const AppChrome = () => {
         <Suspense fallback={<RouteFallback />}>
           <AnimatedRoutes />
         </Suspense>
+        {webEnabled && !isStaffArea && (
+          <Suspense fallback={null}>
+            <WebExtras />
+          </Suspense>
+        )}
       </main>
       {!isStaffArea && <Footer />}
       {!isStaffArea && <QuickLinksWidget />}

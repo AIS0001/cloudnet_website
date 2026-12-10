@@ -1,0 +1,95 @@
+/* Printed customer briefing (A4). Loaded only while that page is open, so @page does not affect other screens. */
+.bf { --bf-dark: #141414; --bf-orange: #f26b1d; --bf-orange-dark: #b4490a; --bf-ink: #1c1c1c; --bf-mute: #6b6b6b; --bf-line: #e4e4e4; --bf-soft: #f7f7f7;
+  min-height: 100vh; padding-bottom: 24px; background: #ececec; color: var(--bf-ink); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bf *, .bf *::before, .bf *::after { box-sizing: border-box; }
+.bf p, .bf h1, .bf h2, .bf h3, .bf ul, .bf dl, .bf dd, .bf blockquote { margin: 0; padding: 0; }
+.bf-wait { text-align: center; padding: 40px; }
+
+.bf-toolbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 18px; background: var(--bf-dark); border-bottom: 1px solid #333; }
+.bf-toolbar a { color: #fff; text-decoration: none; font-size: 14px; }
+.bf-toolbar button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--bf-orange); color: #fff; cursor: pointer; }
+
+.bf-sheet { width: 210mm; min-height: 297mm; margin: 20px auto 0; background: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .15); display: flex; flex-direction: column; justify-content: space-between; }
+.bf .bf-doc { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.bf .bf-doc > thead > tr > td, .bf .bf-doc > tfoot > tr > td, .bf .bf-doc > tbody > tr > td { padding: 0; border: 0; background: none; vertical-align: top; }
+
+.bf-head { display: flex; justify-content: space-between; align-items: center; gap: 8mm; padding: 6mm 14mm; margin-bottom: 6mm; background: var(--bf-dark); border-bottom: 1.4mm solid var(--bf-orange); }
+.bf-head img { height: 13mm; width: auto; max-width: 75mm; object-fit: contain; }
+.bf-head div { display: grid; text-align: right; }
+.bf-head b { color: #fff; font-size: 13pt; letter-spacing: .12em; text-transform: uppercase; }
+.bf-head span { color: #bdbdbd; font-size: 8pt; }
+
+.bf .bf-doc > tbody > tr > td.bf-body { padding: 0 14mm 4mm; }
+.bf section { margin-top: 7mm; }
+.bf h1 { font-size: 22pt; line-height: 1.2; color: var(--bf-dark); overflow-wrap: anywhere; }
+.bf h2 { display: flex; align-items: center; gap: 2.5mm; margin-bottom: 3mm; padding-bottom: 1.5mm; border-bottom: .3mm solid var(--bf-line); font-size: 10.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--bf-dark); break-after: avoid; }
+.bf h2::before { content: ''; width: 1.4mm; height: 4mm; background: var(--bf-orange); border-radius: 1mm; }
+.bf h3 { margin-bottom: 1mm; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--bf-orange-dark); }
+
+.bf-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; }
+.bf-title p { margin-top: 1mm; color: var(--bf-mute); font-size: 9pt; }
+.bf-badges { display: flex; gap: 2mm; flex-wrap: wrap; justify-content: flex-end; }
+.bf-badge { padding: 1.2mm 3.5mm; border-radius: 99px; background: #ededed; font-size: 8.5pt; font-weight: 700; text-transform: capitalize; white-space: nowrap; }
+.bf-badge.bf-hot { background: #d93a24; color: #fff; }
+.bf-badge.bf-warm { background: #ffd7a8; color: #6b3200; }
+.bf-badge.bf-cold { background: #d9e7f7; color: #234a75; }
+
+.bf-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 5mm; }
+.bf-tiles div { padding: 3mm; border: .3mm solid var(--bf-line); border-top: .9mm solid var(--bf-orange); border-radius: 1.5mm; background: var(--bf-soft); min-width: 0; }
+.bf-tiles small { display: block; font-size: 7pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bf-mute); }
+.bf-tiles strong { display: block; margin-top: .8mm; font-size: 9.5pt; line-height: 1.35; overflow-wrap: anywhere; }
+.bf .bf-late { color: #c0261b; font-weight: 700; }
+
+.bf dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+.bf dl div { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; padding: 1.8mm 0; border-bottom: .25mm solid var(--bf-line); break-inside: avoid; }
+.bf dt { font-size: 7.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bf-mute); padding-top: .4mm; }
+.bf dd { overflow-wrap: anywhere; }
+.bf blockquote { margin-top: 3.5mm; padding: 3mm 4mm; border-left: 1.2mm solid var(--bf-orange); background: #fff6ef; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.bf-chips { display: flex; flex-wrap: wrap; gap: 2mm; list-style: none; }
+.bf-chips li { padding: 1.2mm 3mm; border: .3mm solid var(--bf-line); border-radius: 1.5mm; background: var(--bf-soft); font-size: 9pt; }
+.bf-summary { margin-top: 3.5mm; padding: 3.5mm 4.5mm; border-radius: 1.5mm; background: var(--bf-soft); border-left: 1.2mm solid var(--bf-dark); break-inside: avoid; }
+.bf-summary p, .bf-chips + .bf-summary p { white-space: pre-wrap; }
+
+.bf .bf-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 1mm; }
+.bf .bf-table th { padding: 1.8mm 2.5mm; background: var(--bf-dark); color: #fff; border: 0; text-align: left; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; }
+.bf .bf-table td { padding: 1.8mm 2.5mm; border: 0; border-bottom: .25mm solid var(--bf-line); vertical-align: top; overflow-wrap: anywhere; }
+.bf .bf-table tbody tr:nth-child(even) td { background: var(--bf-soft); }
+.bf .bf-table tr { break-inside: avoid; }
+.bf .bf-table td.bf-note { width: 52%; white-space: pre-wrap; }
+
+.bf-chat { display: grid; gap: 2.5mm; }
+.bf-chat > div { max-width: 86%; padding: 2mm 3.5mm; border-radius: 2mm; break-inside: avoid; }
+.bf-chat small { display: block; font-size: 7.5pt; font-weight: 700; color: var(--bf-mute); }
+.bf-chat p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bf-them { justify-self: end; background: #ffeadb; }
+.bf-us { justify-self: start; background: #f0f0f0; }
+
+.bf-notes { break-inside: avoid; }
+.bf-notes i { display: block; height: 9mm; border-bottom: .25mm solid #c4c4c4; }
+
+.bf-footspace { height: 6mm; }
+.bf-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; margin: 0 14mm; padding: 2.5mm 0 6mm; border-top: .5mm solid var(--bf-orange); background: #fff; font-size: 7.5pt; color: var(--bf-mute); }
+.bf-foot div { display: grid; }
+.bf-foot b { color: var(--bf-dark); font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; }
+.bf-foot em { font-style: normal; font-weight: 700; text-align: right; text-transform: uppercase; letter-spacing: .08em; font-size: 7pt; color: var(--bf-orange-dark); }
+
+@media screen and (max-width: 820px) {
+  .bf-sheet { width: auto; margin: 10px; min-height: 0; }
+  .bf-head { padding: 14px; }
+  .bf .bf-doc > tbody > tr > td.bf-body { padding: 0 14px 14px; }
+  .bf-foot { margin: 0 14px; padding: 12px 0; }
+  .bf-tiles { grid-template-columns: 1fr 1fr; }
+  .bf dl { grid-template-columns: 1fr; }
+}
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff !important; margin: 0; }
+  .bf { background: #fff; padding: 0; min-height: 0; }
+  .bf-toolbar { display: none; }
+  .bf-sheet { display: block; width: 100%; min-height: 0; margin: 0; box-shadow: none; }
+  /* The footer is pinned to the bottom of every page; the table footer keeps text from running under it. */
+  .bf-footspace { height: 24mm; }
+  .bf-foot { position: fixed; left: 0; right: 0; bottom: 0; height: 22mm; }
+}

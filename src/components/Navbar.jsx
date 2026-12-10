@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, ChevronDown, MessageCircle, MessageSquare, PhoneCall } from 'lucide-react'
+import { Menu, X, ChevronDown, MessageCircle, MessageSquare } from 'lucide-react'
 import mainLogo from '../assets/img/3840x2160logo-optimized.png'
 import LanguageSwitcher, { useMenuTranslator } from './LanguageSwitcher'
 
@@ -37,7 +37,6 @@ const Navbar = () => {
   ]
 
   const softwareSubmenu = [
-    { path: '/products/restaurant-pos', label: 'Restaurant POS' },
     { path: '/products/nightpulse', label: 'NightPulse' },
     { path: '/products/navigo', label: 'Navigo' },
     { path: '/products/erp-solution', label: 'ERP Solution' },
@@ -344,7 +343,8 @@ const Navbar = () => {
       </div>
     </nav>
 
-    <div translate="no" className="notranslate fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+    {/* The Clario chat button (components/web/ChatWidget.jsx) sits just above this stack. */}
+    <div translate="no" className="notranslate fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
       {isDataVault ? (
         <a
           href="https://wa.me/918679470007?text=Hello%20CloudNet%2C%20I%20am%20interested%20in%20DataVault%20360."
@@ -380,14 +380,6 @@ const Navbar = () => {
           </a>
         </>
       )}
-      <a
-        href={isDataVault ? 'tel:+918679470007' : 'tel:+66948712350'}
-        className="hidden md:flex items-center gap-2 rounded-full bg-orange-600 text-white shadow-lg px-4 py-3 hover:bg-orange-700 transition-colors"
-        aria-label={isDataVault ? 'Call +91 86794 70007' : 'Call +66 9487 12350'}
-      >
-        <PhoneCall size={18} />
-        <span className="text-sm font-semibold">{t('Call', 'โทร')}</span>
-      </a>
     </div>
     </>
   )

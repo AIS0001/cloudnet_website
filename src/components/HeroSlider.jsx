@@ -32,17 +32,6 @@ const HERO_SLIDES = [
     image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&h=1080&q=80'
   },
   {
-    kicker: 'Restaurant POS',
-    title: 'ChefMate POS Systems',
-    description: 'Dine-in, takeaway, kitchen display, billing, and inventory - one fast POS platform built for restaurants and cafes.',
-    points: ['Order & kitchen sync', 'Table management', '20+ live reports'],
-    icon: ShoppingCart,
-    accent: 'from-orange-600 via-amber-500 to-orange-700',
-    to: '/products/restaurant-pos',
-    cta: 'Explore Restaurant POS',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&h=1080&q=80'
-  },
-  {
     kicker: 'Cafes, Bars, Clubs & Karaoke',
     title: 'NightPulse POS Systems',
     description: 'From a single small cafe to a multi-location nightlife chain - billing, rooms, inventory, and Kayotee commissions in one platform.',

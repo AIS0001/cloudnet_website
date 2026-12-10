@@ -28,7 +28,6 @@ import screenListening from '../assets/img/clario/screen-4.webp'
 import screenUsage from '../assets/img/clario/screen-6.webp'
 
 const CONNECTED_PRODUCTS = [
-  { icon: ShoppingCart, label: 'Restaurant POS', to: '/products/restaurant-pos' },
   { icon: Music2, label: 'NightPulse', to: '/products/nightpulse' },
   { icon: Database, label: 'ERP Solution', to: '/products/erp-solution' },
   { icon: Lock, label: 'Access Gate System', to: '/products/access-gate-system' },

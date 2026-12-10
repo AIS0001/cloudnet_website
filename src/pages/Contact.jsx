@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Send, Clock, CheckCircle2, Navigation, MessageCirc
 import cloudnetQR from '../assets/img/cloudnetid.jpeg'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import { apiFetch } from '../lib/apiClient'
+import { sendLead } from '../lib/webApi'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -34,6 +35,7 @@ const Contact = () => {
 
     try {
       await apiFetch('/contact', { method: 'POST', body: formData })
+      sendLead({ source: 'contact-form', name: formData.name, email: formData.email, phone: formData.phone, topic: formData.subject, message: formData.message, website: formData.website })
 
       setSubmitted(true)
       setFormData({ name: '', email: '', phone: '', subject: '', message: '', website: '' })

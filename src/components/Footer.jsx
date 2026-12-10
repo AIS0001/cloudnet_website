@@ -58,7 +58,6 @@ function fmtCount(n) {
 }
 
 const PRODUCT_LINKS = [
-  ['/products/restaurant-pos', 'Restaurant POS'],
   ['/products/nightpulse', 'NightPulse'],
   ['/products/navigo', 'Navigo'],
   ['/products/erp-solution', 'ERP Solution'],

@@ -2,9 +2,10 @@ import { Helmet } from 'react-helmet-async'
 import { useMemo, useState } from 'react'
 import { ChevronDown, CheckCircle2, DollarSign, Send, UserPlus, Users, Briefcase } from 'lucide-react'
 import { apiFetch } from '../lib/apiClient'
+import { sendLead } from '../lib/webApi'
 
 const FreelancerResellerProgram = () => {
-  const [activeTab, setActiveTab] = useState('restaurant-pos')
+  const [activeTab, setActiveTab] = useState('erp-solution')
   const [openFaq, setOpenFaq] = useState(0)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -26,13 +27,6 @@ const FreelancerResellerProgram = () => {
   })
 
   const commissionPlans = useMemo(() => ([
-    {
-      key: 'restaurant-pos',
-      product: 'Restaurant POS',
-      commission: '15% per successful sale',
-      payout: 'Paid monthly after client confirmation',
-      notes: 'Best for restaurant, cafe, and food court leads.'
-    },
     {
       key: 'erp-solution',
       product: 'ERP Solution',
@@ -183,6 +177,22 @@ const FreelancerResellerProgram = () => {
 
     try {
       await apiFetch('/reseller-application', { method: 'POST', body: formData })
+      sendLead({
+        source: 'reseller',
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        topic: 'Reseller application',
+        product: formData.productsInterested.join(', '),
+        message: [
+          `Location: ${[formData.city, formData.country].filter(Boolean).join(', ')}`,
+          `Type: ${formData.freelancerType}`,
+          `Sales channels: ${formData.salesChannels}`,
+          `Monthly leads: ${formData.monthlyLeads}`,
+          formData.message
+        ].join('\n'),
+        website: formData.website
+      })
 
       setSubmitted(true)
       setFormData({
