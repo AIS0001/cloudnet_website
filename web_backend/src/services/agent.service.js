@@ -9,6 +9,7 @@ const { getAeo } = require('./aeo.service');
 const { notify, adminLink } = require('./notify.service');
 const { addSystemNote } = require('./leads.service');
 const { PRODUCTS, SITE_PAGES } = require('../data/products');
+const { PRICE_LIST } = require('../data/pricing');
 const { checkSlot, bangkokDate, BUSINESS } = require('../utils/dates');
 const { oneLine } = require('../utils/text');
 const { HttpError } = require('../utils/http');
@@ -65,9 +66,13 @@ ${describeProfile(session.profile).join('\n')}
 
 Products (link them as markdown, exactly with these paths):
 ${PRODUCTS.map((p) => `- [${p.title}](${p.url}) (ref ${p.ref}): ${p.summary}`).join('\n')}
+
+Price list:
+${PRICE_LIST}
 ${faqs.length ? `\nPublished answers you can use:\n${faqs.slice(0, 30).map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n')}\n` : ''}
 How to work:
 - Never state a price, discount, delivery time or technical capability that is not written above. Say the sales team will confirm it.
+- When asked about a price, give it from the price list straight away. For anything not listed there, say the sales team will confirm it.
 - Ask what kind of business they run and what they need, one short question at a time. Call update_customer_profile when you learn something.
 - Offer a product demo once they show interest. Gather a date and time, read them back, and only after a clear yes call request_viewing with customer_confirmed=true.
 - Keep replies to 2-5 sentences, plain text plus the markdown links. Never ask again for their name, phone or email.

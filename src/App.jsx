@@ -9,6 +9,7 @@ import PageTransition from './components/animations/PageTransition'
 import Home from './pages/Home'
 import QuickLinksWidget from './components/QuickLinksWidget'
 import MusicToggle from './components/MusicToggle'
+import OrderAssistant from './components/OrderAssistant'
 import { StaffAuthProvider } from './context/StaffAuthContext'
 import ProtectedStaffRoute from './components/staff/ProtectedStaffRoute'
 import { webEnabled } from './lib/webApi'
@@ -136,6 +137,7 @@ const AppChrome = () => {
       {!isStaffArea && <Footer />}
       {!isStaffArea && <QuickLinksWidget />}
       {!isStaffArea && <MusicToggle />}
+      {!isStaffArea && <OrderAssistant />}
     </div>
   )
 }

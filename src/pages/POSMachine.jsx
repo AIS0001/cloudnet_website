@@ -1,10 +1,17 @@
 import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, CheckCircle, Zap, Package, Phone, Monitor, Cpu, Wifi, Smartphone, Coffee, MapPin, ChevronDown, Download, Info, Cog, LineChart, BrainCircuit, ShieldAlert, MessagesSquare } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, CheckCircle, Zap, Package, Phone, Monitor, Cpu, Wifi, Smartphone, Coffee, MapPin, ChevronDown, Download, Info, Cog, LineChart, BrainCircuit, ShieldAlert, MessagesSquare, Gift } from 'lucide-react'
 import ShareSection from '../components/ShareSection'
 import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackground'
 import ProductJourney from '../components/cloudnet/ProductJourney'
 import AIEngineConnect from '../components/cloudnet/AIEngineConnect'
+import BundlePackages from '../components/BundlePackages'
+import { MACHINES, A10_SPECS, X1_SPECS, FREE_MONTH_OFFER, priceLabel } from '../data/hardware'
+import { downloadMachinePdf } from '../utils/specSheetPdf'
+import useHashScroll from '../utils/useHashScroll'
+import { orderViaChat } from '../lib/orderChat'
 
 const AI_BENEFITS = [
   { icon: LineChart, title: 'Predictive Sales Forecasting', desc: 'Anticipate busy periods and plan staffing and stock accordingly.' },
@@ -12,71 +19,39 @@ const AI_BENEFITS = [
   { icon: ShieldAlert, title: 'Anomaly Detection', desc: 'Flags unusual discounts, voids, or transaction patterns.' },
   { icon: MessagesSquare, title: 'AI Chat Insights', desc: 'Ask questions about your sales data, get instant plain-language answers.' }
 ]
-import p1dpImg1 from '../assets/img/POS Machine/P1DP/P1DP.jpg'
-import p1dpImg2 from '../assets/img/POS Machine/P1DP/P1DP (2).jpg'
-import p1dpImg3 from '../assets/img/POS Machine/P1DP/P1DP (3).jpg'
-import p1dpImg4 from '../assets/img/POS Machine/P1DP/P1DP (4).jpg'
-import p1spImg1 from '../assets/img/POS Machine/P1SP/1.jpg'
-import p1spImg2 from '../assets/img/POS Machine/P1SP/2.jpg'
-import p1spImg3 from '../assets/img/POS Machine/P1SP/3.jpg'
-import a10Img1 from '../assets/img/POS Machine/A10/A10.jpg'
-import a10Img2 from '../assets/img/POS Machine/A10/A10 (2).jpg'
-import a10Img3 from '../assets/img/POS Machine/A10/a10 (1).png'
-import a10Img4 from '../assets/img/POS Machine/A10/a10 (2).png'
 import appMobilePos from '../assets/img/Applications/Mobile POS and tablet ordering.jpg'
 import appPopupStores from '../assets/img/Applications/Pop-up stores and kiosks.png'
 import appRestaurantReceipts from '../assets/img/Applications/Restaurant counter receipts.webp'
 import appRetailCheckout from '../assets/img/Applications/Retail checkout counters.jpg'
 
 const POSMachine = () => {
-  const [selectedModel, setSelectedModel] = useState(0)
+  const [searchParams] = useSearchParams()
+  const [selectedModel, setSelectedModel] = useState(() =>
+    Math.max(0, Object.keys(MACHINES).indexOf(searchParams.get('model')))
+  )
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [expandedTab, setExpandedTab] = useState('detail')
+  useHashScroll()
 
   const posMachines = [
     {
-      id: 'p1dp',
-      name: 'P1DP Dual Screen POS Terminal',
-      model: 'P1DP',
-      pricing: 'Contact for pricing',
-      images: [p1dpImg1, p1dpImg2, p1dpImg3, p1dpImg4],
+      ...MACHINES.x1,
       highlights: [
-        '15.6" capacitive touch main display with secondary customer display',
-        'Intel Core i5 processor with 4GB DDR3 memory',
-        '128GB SSD storage for reliable operation',
-        'Built-in thermal printer for receipts',
-        'Multi-interface support: USB, LAN, WiFi',
-        'Windows-based system for easy software integration'
+        '10.95" FHD multi-touch display (1920x1200)',
+        'Android 14 with Google Play support',
+        'Octa-core 2.3GHz processor, 4GB RAM + 64GB storage',
+        '80mm Bluetooth printer base with auto cutter, 250 mm/s',
+        'Strong magnetic snap design: lift the screen off and take it with you',
+        'Dual cameras: 13MP rear and 2MP front',
+        '4G, dual-band WiFi, Bluetooth, GPS and tap-on-screen NFC',
+        '8000mAh battery for all-day use'
       ],
-      specifications: {
-        'Main Display': '15.6" capacitive touch screen (1366x768)',
-        'Customer Display': '15.6" secondary display',
-        'Processor': 'Intel J6412 / Core i3 / Core i5 (6th-12th Gen)',
-        'Memory': '4GB DDR3 RAM (upgradeable)',
-        'Storage': '128GB SSD',
-        'Brightness': '200-250 nits',
-        'Touch Panel': 'Capacitive multi-point touch',
-        'Printer': 'Built-in 58/80mm thermal receipt printer',
-        'Barcode Scanner': 'Built-in optional scanner',
-        'Interfaces': 'USB, Ethernet, WiFi optional',
-        'Operating System': 'Windows-based',
-        'Power': '100-240V AC input',
-        'Dimensions': 'Space-efficient all-in-one design'
-      },
+      specifications: X1_SPECS,
       applications: [
-        { text: 'Restaurant POS checkout', image: appRestaurantReceipts },
-        { text: 'Retail store counter', image: appRetailCheckout },
+        { text: 'Retail checkout counters', image: appRetailCheckout },
+        { text: 'Restaurant counter receipts', image: appRestaurantReceipts },
         { text: 'Mobile POS and tablet ordering', image: appMobilePos },
-        { text: 'Pop-up stores and kiosks', image: appPopupStores },
-        { text: 'Quick service restaurants', image: appRestaurantReceipts }
-      ],
-      features: [
-        'Stable and reliable thermal printer integration',
-        'Fast processing with high-performance CPU',
-        'Clear, bright display for easy visibility',
-        'Durable capacitive touch screen',
-        'Easy maintenance and support',
-        'Customizable software compatibility'
+        { text: 'Pop-up stores and kiosks', image: appPopupStores }
       ],
       tabs: [
         { id: 'detail', label: 'Product Detail', icon: Info },
@@ -86,158 +61,46 @@ const POSMachine = () => {
       ],
       tabContent: {
         detail: {
-          title: 'P1DP Features Overview',
+          title: 'X1 Features Overview',
           items: [
-            'Dual 15.6" capacitive touch displays for optimal customer experience',
-            'Intel Core i5 processor ensures fast and responsive operations',
-            '4GB DDR3 RAM with 128GB SSD for smooth multitasking',
-            'Built-in thermal receipt printer for immediate transaction printing',
-            'Multi-interface support: USB, Ethernet, WiFi connectivity',
-            'Windows-based operating system with broad software compatibility',
-            'Industrial-grade panel design for durability and reliability',
-            'Elegant and professional appearance suitable for any retail environment'
+            '10.95" in-cell FHD capacitive multi-touch display',
+            'Magnetic screen that snaps on and off the printer base',
+            'Android 14, 64-bit, with an MTK octa-core 2.3GHz processor',
+            '4GB RAM and 64GB storage for fast, low-power operation',
+            'Auto-cut thermal printer base connected over Bluetooth',
+            'NFC tap on screen: Type A and B, Mifare and FeliCa',
+            'Nano SIM and TF card slots, 2G/3G/4G and 2.4G/5G WiFi',
+            'USB, RJ45, RJ11 and RJ12 ports for peripherals'
           ]
         },
         configuration: {
           title: 'Standard Package Includes',
           items: [
-            'P1DP POS Terminal x1',
-            'Customer Display Screen x1',
-            'Thermal Receipt Printer (Built-in) x1',
-            'Power Cable and Adapter x1',
-            'USB Cable for Peripherals x2',
-            'Ethernet Cable x1',
-            'Documentation and Quick Start Guide x1',
-            'Support and Warranty Information x1'
+            'X1 POS Terminal x1',
+            'Printer base with auto cutter x1',
+            'Power adapter (5V / 2A) x1'
           ]
         },
         download: {
-          title: 'Available Downloads',
+          title: 'Download Spec Sheet',
           items: [
-            'Device Driver Package (Windows Compatible)',
-            'Technical Documentation and User Manual',
-            'System Setup and Configuration Guide',
-            'Thermal Printer Driver Software',
-            'POS System Integration Specifications',
-            'Troubleshooting and Support Guide'
+            'Price and full technical specifications',
+            'Key features and package contents'
           ]
         },
         description: {
           title: 'Complete Product Description',
           items: [
-            'The P1DP is a professional-grade POS terminal designed specifically for restaurants, retail stores, and hospitality establishments.',
-            'It combines dual-screen capability with powerful internal specifications to handle high-volume transactions seamlessly.',
-            'The main 15.6" capacitive touch display serves as the operator interface, while the secondary customer display shows itemized receipts and payment information.',
-            'The integrated thermal receipt printer eliminates the need for external hardware connections, streamlining the setup process.',
-            'Advanced Intel Core i5 processing ensures rapid transaction completion and system responsiveness even during peak business hours.',
-            'The Windows-based platform provides flexibility for running various POS and back-office software applications.',
-            'With multiple connectivity options including USB, Ethernet, and optional WiFi, the P1DP integrates easily with existing business infrastructure.',
-            'The sleek, all-in-one design minimizes counter space while delivering professional performance that builds customer confidence.'
+            'The X1 is an all-in-one Android desktop POS terminal for retail, hospitality, healthcare and more.',
+            'Its magnetic design lets staff lift the screen from the base to take orders at the table, then snap it back at the counter.',
+            'The printer base cuts receipts automatically and prints at up to 250 mm per second.',
+            'NFC, dual cameras and 4G connectivity cover contactless payments, scanning and use away from WiFi.'
           ]
         }
       }
     },
     {
-      id: 'p1sp',
-      name: 'P1SP Single Screen POS Terminal',
-      model: 'P1SP',
-      pricing: 'Contact for pricing',
-      images: [p1spImg1, p1spImg2, p1spImg3],
-      highlights: [
-        '15.6" capacitive touch display for optimized workspace',
-        'Flexible processor options: Core i3/i5 configurations',
-        '128GB SSD storage with smooth multitasking',
-        'Built-in thermal printer for receipt generation',
-        'Single-display design saves counter space',
-        'Professional appearance suitable for any retail environment'
-      ],
-      specifications: {
-        'Display': '15.6" capacitive touch screen',
-        'Resolution': '1366x768',
-        'Processor': 'Intel Core i3 / Core i5 (Configurable)',
-        'Memory': '4GB DDR3 RAM (upgradeable)',
-        'Storage': '128GB SSD',
-        'Touch Panel': 'Capacitive multi-point touch',
-        'Printer': 'Built-in 58/80mm thermal receipt printer',
-        'Interfaces': 'USB, Ethernet',
-        'Operating System': 'Windows-based',
-        'Brightness': '200-250 nits',
-        'Power': '100-240V AC input',
-        'Dimensions': 'Compact all-in-one design',
-        'Weight': 'Lightweight and portable'
-      },
-      applications: [
-        { text: 'Single-operator retail counters', image: appRetailCheckout },
-        { text: 'Small scale cafes and restaurants', image: appRestaurantReceipts },
-        { text: 'Quick service points', image: appRestaurantReceipts },
-        { text: 'Boutiques and specialty stores', image: appPopupStores },
-        { text: 'Payment kiosks', image: appMobilePos }
-      ],
-      tabs: [
-        { id: 'detail', label: 'Product Detail', icon: Info },
-        { id: 'configuration', label: 'Product Configuration', icon: Cog },
-        { id: 'download', label: 'Download', icon: Download },
-        { id: 'description', label: 'Product Description', icon: Monitor }
-      ],
-      tabContent: {
-        detail: {
-          title: 'P1SP Features Overview',
-          items: [
-            'Single 15.6" capacitive touch display for space efficiency',
-            'Flexible processor options: Intel Core i3 or Core i5',
-            '4GB DDR3 RAM with 128GB SSD for reliable performance',
-            'Built-in thermal receipt printer for transactions',
-            'Compact design ideal for smaller retail locations',
-            'Windows-based operating system with broad software support',
-            'Professional aesthetic that enhances customer experience',
-            'Easy integration with existing retail infrastructure'
-          ]
-        },
-        configuration: {
-          title: 'Standard Package Includes',
-          items: [
-            'P1SP POS Terminal x1',
-            'Thermal Receipt Printer (Built-in) x1',
-            'Power Cable and Adapter x1',
-            'USB Cables for Peripherals x2',
-            'Ethernet Cable x1',
-            'Documentation and Quick Start Guide x1',
-            'Technical Specifications Sheet x1',
-            'Warranty and Support Information x1'
-          ]
-        },
-        download: {
-          title: 'Available Downloads',
-          items: [
-            'Device Driver Package (Windows Compatible)',
-            'Technical Documentation and User Manual',
-            'System Setup and Configuration Guide',
-            'Thermal Printer Driver Software',
-            'POS System Integration Specifications',
-            'Troubleshooting and Support Guide'
-          ]
-        },
-        description: {
-          title: 'Complete Product Description',
-          items: [
-            'The P1SP is a space-efficient single-screen POS terminal perfect for small to medium-sized retail operations.',
-            'Designed with single-operator retail counters, cafes, and boutiques in mind.',
-            'The 15.6" capacitive touch display provides excellent responsiveness and visual clarity.',
-            'Built-in thermal printer eliminates the need for external hardware setup.',
-            'Flexible processor configuration allows you to choose between Core i3 and Core i5 options.',
-            'Windows platform ensures compatibility with popular POS and business software.',
-            'The compact design maximizes usable counter space while maintaining professional appearance.',
-            'Ideal for businesses looking for a cost-effective, reliable POS solution without space constraints.'
-          ]
-        }
-      }
-    },
-    {
-      id: 'a10',
-      name: 'A10 15.6" POS Terminal',
-      model: 'A10',
-      pricing: 'Contact for pricing',
-      images: [a10Img1, a10Img2, a10Img3, a10Img4],
+      ...MACHINES.a10,
       highlights: [
         '15.6" full HD display with ultra-narrow bezel design',
         'Fanless aluminum alloy body for silent operation',
@@ -246,18 +109,7 @@ const POSMachine = () => {
         'Hidden wire base for clean counter setup',
         'Optional dual screen customer display'
       ],
-      specifications: {
-        'Display': '15.6" TFT-LED, 1920x1080',
-        'CPU Options': 'RK3568 (Android) or N5095/N97/N100/J6412/Core i3/i5/i7',
-        'Operating System': 'Android 11/13, Windows 10/11, Linux',
-        'Memory': '2GB/4GB/8GB (Android) or 4GB DDR4 (Windows)',
-        'Storage': '32/64/128GB (Android) or 128/256/512GB SSD',
-        'Optional 2nd Display': '10.1" (1280x800) or 11.6" (1366x768)',
-        'Wireless': '2.4G + 5G WiFi (optional)',
-        'I/O Ports': 'USB, COM, RJ45, audio, DC-in, HDMI/VGA (varies)',
-        'Body': 'Aluminum alloy with hidden cable management',
-        'Weight': 'Approx. 4.75 kg'
-      },
+      specifications: A10_SPECS,
       applications: [
         { text: 'Retail checkout counters', image: appRetailCheckout },
         { text: 'Restaurant counter receipts', image: appRestaurantReceipts },
@@ -319,13 +171,7 @@ const POSMachine = () => {
       }
     },
     {
-      id: 'gt90ez-pro',
-      name: 'GT90EZ Pro Tablet POS',
-      model: 'GT90EZ Pro',
-      pricing: 'Starting from ฿10,650',
-      images: [
-        '/img/gt90ez-pro/tablet POS.png'
-      ],
+      ...MACHINES['gt90ez-pro'],
       highlights: [
         '8" HD capacitive touchscreen running Android 13 for smooth performance',
         'Built-in high-speed thermal printer for instant receipts',
@@ -414,13 +260,7 @@ const POSMachine = () => {
       }
     },
     {
-      id: 'gt81ez-pro',
-      name: 'GT81EZ Pro Mobile Terminal POS',
-      model: 'GT81EZ Pro',
-      pricing: 'Starting from ฿7,560',
-      images: [
-        '/img/gt81ez-pro/Mobile POS.png'
-      ],
+      ...MACHINES['gt81ez-pro'],
       highlights: [
         'Compact handheld design for mobile order taking and billing',
         'Android 13 operating system for fast, stable performance',
@@ -504,7 +344,18 @@ const POSMachine = () => {
   ]
 
   const posMachine = posMachines[selectedModel]
-  const hasImages = posMachine.images && posMachine.images.length > 0
+
+  // Opens Clario with this machine attached.
+  const handleOrder = (event) => {
+    const opened = orderViaChat({
+      title: posMachine.name,
+      price: priceLabel(posMachine),
+      items: [`1 x ${posMachine.name}`],
+      image: posMachine.images[0],
+      offer: '1 month free NightPulse POS subscription'
+    })
+    if (opened) event.preventDefault()
+  }
 
   return (
     <div>
@@ -512,11 +363,11 @@ const POSMachine = () => {
         <title>POS Machine Catalog - CloudNet Softwares | Professional Point of Sale Terminals</title>
         <meta
           name="description"
-          content="Professional POS Machine terminals for restaurants, retail, and hospitality. Dual screen, single screen, and smart POS solutions."
+          content="POS machine prices in Thailand: X1, A10, GT90EZ Pro and GT81EZ Pro terminals, plus bundle packages with printer, cash drawer and kitchen display. Free 1 month of NightPulse POS."
         />
         <meta
           name="keywords"
-          content="POS machine, POS terminal, point of sale, restaurant POS, retail POS, dual screen, touch screen"
+          content="POS machine, POS terminal, point of sale, restaurant POS, retail POS, POS price, POS bundle, touch screen"
         />
         <link rel="canonical" href="https://www.cloudnetsoftwares.com/products/pos-machine" />
         <meta property="og:title" content="POS Machine Catalog - Professional Point of Sale Terminals" />
@@ -536,6 +387,16 @@ const POSMachine = () => {
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Professional point-of-sale terminals designed for retail, restaurants, and hospitality businesses.
           </p>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#bundles" className="btn-primary inline-flex items-center gap-2">
+              <Package size={18} />
+              View Bundle Packages
+            </a>
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-gray-800">
+              <Gift size={18} className="text-orange-600" />
+              {FREE_MONTH_OFFER}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -571,6 +432,9 @@ const POSMachine = () => {
                     <div className={`text-xs mt-1 ${selectedModel === idx ? 'text-orange-100' : 'text-gray-500'}`}>
                       {item.name}
                     </div>
+                    <div className={`text-sm font-bold mt-1 ${selectedModel === idx ? 'text-white' : 'text-orange-600'}`}>
+                      {priceLabel(item)}
+                    </div>
                   </button>
                 ))}
               </div>
@@ -578,42 +442,50 @@ const POSMachine = () => {
 
             {/* Right Column */}
             <div className="lg:col-span-3">
-              {hasImages ? (
                 <div className="grid lg:grid-cols-2 gap-10">
                   {/* Image Slider */}
                   <div className="bg-gray-50 rounded-2xl border-2 border-gray-200 p-6">
                     <div className="relative group flex items-center justify-center min-h-[520px]">
-                      <img
+                      <motion.img
+                        key={posMachine.images[currentImageIndex]}
                         src={posMachine.images[currentImageIndex]}
                         alt={`${posMachine.name} - Image ${currentImageIndex + 1}`}
-                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        className="w-full h-full object-contain"
+                        initial={{ opacity: 0, x: 40, scale: 0.94 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                       />
-                      <button
-                        onClick={() => setCurrentImageIndex((prev) => (prev === 0 ? posMachine.images.length - 1 : prev - 1))}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        aria-label="Previous image"
-                      >
-                        <ChevronLeft size={20} />
-                      </button>
-                      <button
-                        onClick={() => setCurrentImageIndex((prev) => (prev === posMachine.images.length - 1 ? 0 : prev + 1))}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        aria-label="Next image"
-                      >
-                        <ChevronRight size={20} />
-                      </button>
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                        {posMachine.images.map((_, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => setCurrentImageIndex(idx)}
-                            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                              idx === currentImageIndex ? 'bg-orange-600 w-6' : 'bg-white/70 hover:bg-white'
-                            }`}
-                            aria-label={`Go to image ${idx + 1}`}
-                          />
-                        ))}
-                      </div>
+                      {posMachine.images.length > 1 && (
+                        <>
+                        <button
+                          onClick={() => setCurrentImageIndex((prev) => (prev === 0 ? posMachine.images.length - 1 : prev - 1))}
+                          className="absolute left-4 top-1/2 -translate-y-1/2 bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                          aria-label="Previous image"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          onClick={() => setCurrentImageIndex((prev) => (prev === posMachine.images.length - 1 ? 0 : prev + 1))}
+                          className="absolute right-4 top-1/2 -translate-y-1/2 bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                          aria-label="Next image"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                          {posMachine.images.map((_, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => setCurrentImageIndex(idx)}
+                              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                                idx === currentImageIndex ? 'bg-orange-600 w-6' : 'bg-gray-300 hover:bg-gray-400'
+                              }`}
+                              aria-label={`Go to image ${idx + 1}`}
+                            />
+                          ))}
+                        </div>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -622,7 +494,11 @@ const POSMachine = () => {
                     <div className="mb-6">
                       <h2 className="text-3xl font-bold text-gray-900 mb-2">{posMachine.name}</h2>
                       <p className="text-lg text-gray-600 mb-2">Model: {posMachine.model}</p>
-                      <p className="text-2xl font-bold text-orange-600">{posMachine.pricing}</p>
+                      <p className="text-2xl font-bold text-orange-600">{priceLabel(posMachine)}</p>
+                      <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-orange-100 px-3 py-2 text-sm font-semibold text-orange-800">
+                        <Gift size={16} className="flex-shrink-0" />
+                        1 month free NightPulse POS subscription
+                      </p>
                     </div>
 
                     <div className="space-y-3 mb-8">
@@ -634,10 +510,19 @@ const POSMachine = () => {
                       ))}
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={() => downloadMachinePdf(posMachine)}
+                      className="mb-4 w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+                    >
+                      <Download size={18} />
+                      Download Spec Sheet (PDF)
+                    </button>
+
                     <div className="flex flex-col sm:flex-row gap-4">
-                      <a href="/contact" className="btn-primary inline-flex items-center justify-center gap-2">
+                      <a href="/contact" onClick={handleOrder} className="btn-primary inline-flex items-center justify-center gap-2">
                         <Zap size={18} />
-                        Request Quote
+                        Order Now
                       </a>
                       <a href="/contact" className="border-2 border-orange-500 text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-orange-50 transition-colors inline-flex items-center justify-center gap-2">
                         <Phone size={18} />
@@ -646,34 +531,6 @@ const POSMachine = () => {
                     </div>
                   </div>
                 </div>
-              ) : (
-                <div className="bg-gradient-to-br from-orange-50 to-white rounded-2xl border-2 border-gray-200 p-12 text-center">
-                  <Package size={64} className="text-orange-600 mx-auto mb-4 opacity-50" />
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{posMachine.name}</h3>
-                  <p className="text-lg text-gray-600 mb-6">Model: {posMachine.model}</p>
-                  <p className="text-xl font-bold text-orange-600 mb-8">{posMachine.pricing}</p>
-                  
-                  <div className="space-y-3 mb-8 text-left max-w-xl mx-auto">
-                    {posMachine.highlights.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-3">
-                        <CheckCircle className="text-orange-600 mt-1 flex-shrink-0" size={18} />
-                        <p className="text-gray-700">{item}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="/contact" className="btn-primary inline-flex items-center justify-center gap-2">
-                      <Zap size={18} />
-                      Request Quote
-                    </a>
-                    <a href="/contact" className="border-2 border-orange-500 text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-orange-50 transition-colors inline-flex items-center justify-center gap-2">
-                      <Phone size={18} />
-                      Talk to Sales
-                    </a>
-                  </div>
-                </div>
-              )}
 
               {posMachine.specifications && (
                 <div className="mt-12 bg-white rounded-2xl border-2 border-gray-200">
@@ -722,6 +579,16 @@ const POSMachine = () => {
                         <h3 className="text-2xl font-bold text-gray-900 mb-6">
                           {posMachine.tabContent[expandedTab].title}
                         </h3>
+                        {expandedTab === 'download' && (
+                          <button
+                            type="button"
+                            onClick={() => downloadMachinePdf(posMachine)}
+                            className="btn-primary mb-6 inline-flex items-center gap-2"
+                          >
+                            <Download size={18} />
+                            Download {posMachine.model} PDF
+                          </button>
+                        )}
                         <ul className="space-y-3">
                           {posMachine.tabContent[expandedTab].items.map((item, idx) => (
                             <li key={idx} className="flex items-start gap-3 text-gray-700">
@@ -765,6 +632,8 @@ const POSMachine = () => {
           </div>
         </div>
       </section>
+
+      <BundlePackages />
 
       {/* Share Section */}
       <ShareSection productName="POS Machine" />

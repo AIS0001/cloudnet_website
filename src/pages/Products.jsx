@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ShoppingCart, Plane, Zap, Cloud, TrendingUp, ArrowRight, Music2, Lock, CreditCard, Sparkles, MonitorPlay, ScanEye, DatabaseBackup } from 'lucide-react'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackground'
+import HardwarePricing from '../components/HardwarePricing'
 
 const Products = () => {
   const products = [
@@ -65,9 +66,9 @@ const Products = () => {
     {
       icon: <CreditCard size={60} />,
       title: "POS Machine",
-      description: "Professional point-of-sale terminals - dual screen, single screen, and mobile models - built for retail, restaurant, and hospitality counters.",
+      description: "Professional point-of-sale terminals - desktop, tablet, and mobile models - built for retail, restaurant, and hospitality counters.",
       features: [
-        "Dual and single screen terminal options",
+        "Desktop terminals and bundle packages",
         "Built-in thermal receipt printer",
         "Handheld and tablet POS models",
         "NFC, 4G/WiFi connectivity options",
@@ -212,6 +213,8 @@ const Products = () => {
           </div>
         </div>
       </section>
+
+      <HardwarePricing />
 
       {/* Why Choose Us */}
       <section className="py-20 bg-gray-50">

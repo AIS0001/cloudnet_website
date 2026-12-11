@@ -2,9 +2,13 @@ import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ShoppingCart, Grid, MessageSquare, Download, Mail, Phone, MapPin, CheckCircle2, Zap, ArrowRight, Lock, Globe, TrendingUp, X, BarChart3, Crown, Building2, Music2, Smartphone, BrainCircuit, LineChart, ShieldAlert, MessagesSquare, PlayCircle, Clock, Printer, User, Bell, Lightbulb, Flame, Sparkles, ChefHat, Warehouse, PackageCheck, ClipboardList, AlertTriangle, CalendarDays, CalendarClock, BellRing, FileText, Megaphone, Rocket, MessageCircle, Star, Users, Send, History, Package } from 'lucide-react'
+import { ShoppingCart, Grid, MessageSquare, Download, Mail, Phone, MapPin, CheckCircle2, Zap, ArrowRight, Lock, Globe, TrendingUp, X, BarChart3, Music2, Smartphone, BrainCircuit, LineChart, ShieldAlert, MessagesSquare, PlayCircle, Clock, Printer, User, Bell, Lightbulb, Flame, Sparkles, ChefHat, Warehouse, PackageCheck, ClipboardList, AlertTriangle, CalendarDays, CalendarClock, BellRing, FileText, Megaphone, Rocket, MessageCircle, Star, Users, Send, History, Package } from 'lucide-react'
 import cloudnetQR from '../assets/img/cloudnetid.jpeg'
-import planImage from '../assets/download/plan.jpg'
+import NightPulsePricing from '../components/NightPulsePricing'
+import { NIGHTPULSE_PLANS } from '../data/nightpulsePlans'
+import { formatTHB } from '../data/hardware'
+import { downloadPlanPdf } from '../utils/specSheetPdf'
+import useHashScroll from '../utils/useHashScroll'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackground'
 import ProductJourney from '../components/cloudnet/ProductJourney'
@@ -151,6 +155,7 @@ const NightPulse = () => {
   })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  useHashScroll()
 
   const handleDemoFormChange = (e) => {
     setDemoFormData({
@@ -290,69 +295,6 @@ const NightPulse = () => {
       plan: 'Enterprise',
       description: 'Lightweight mobile POS app for fast order taking, billing, and room handover during peak hours.',
       features: ['Quick order entry', 'Mobile billing & payments', 'Room/table handover', 'Offline-ready quick actions']
-    }
-  ]
-
-  const pricingPackages = [
-    {
-      id: 'basic',
-      title: 'Basic',
-      subtitle: 'Perfect for Small Venues',
-      price: '฿500',
-      period: '/month',
-      billed: 'Billed Annually',
-      icon: <BarChart3 size={42} />,
-      downloadName: 'nightpulse-basic-plan.jpg',
-      features: [
-        'One Cashier account',
-        'One Manager Account',
-        'Basic Sale Report - Bill Wise',
-        'Up to 20 rooms/tables accessible',
-        'Menu setup by our team',
-        '24/7 helpline support',
-        'Extra 200 baht per user account',
-        'Extra 200 baht/month for kitchen printer'
-      ]
-    },
-    {
-      id: 'premium',
-      title: 'Premium',
-      subtitle: 'For Established Venues',
-      price: '฿1000',
-      period: '/month',
-      billed: 'Billed Annually',
-      icon: <Crown size={42} />,
-      downloadName: 'nightpulse-premium-plan.jpg',
-      features: [
-        'Includes all basic features',
-        'Advanced level inventory included',
-        'Item-wise sale report',
-        'All types of inventory reports',
-        'Export report PDF/Excel',
-        'Up to 50 rooms/tables accessible',
-        'Kayotee commission management',
-        'Split/Merge room or table'
-      ]
-    },
-    {
-      id: 'enterprise',
-      title: 'Enterprise',
-      subtitle: 'For Large Scale Venues',
-      price: '฿1500',
-      period: '/month',
-      billed: 'Billed Annually',
-      icon: <Building2 size={42} />,
-      downloadName: 'nightpulse-enterprise-plan.jpg',
-      features: [
-        'Includes all premium features',
-        'Unlimited user accounts',
-        'Admin ID for software management',
-        'Unlimited item uploads',
-        'Unlimited room/table management',
-        'Kayotee management & reports',
-        'Manager and POS app access',
-        'Free visit to outlet'
-      ]
     }
   ]
 
@@ -538,52 +480,22 @@ const NightPulse = () => {
         return (
           <div className="space-y-6">
             <p className="text-gray-700">
-              Choose your package and click Get Started to download the pricing plan image.
+              Download the details of any subscription plan as a PDF.
             </p>
 
-            <div className="bg-[radial-gradient(circle_at_20%_20%,#2a2a2a_0%,#0f0f0f_45%,#050505_100%)] p-4 md:p-6 rounded-2xl">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {pricingPackages.map((pkg) => (
-                  <article key={pkg.id} className="bg-[#ececec] rounded-[2rem] border-[5px] border-primary overflow-hidden shadow-2xl">
-                    <div className="bg-black text-white rounded-b-[2rem] px-6 pt-4 pb-12 text-center">
-                      <h4 className="text-4xl font-extrabold uppercase tracking-wide">{pkg.title}</h4>
-                      <p className="text-orange-300 font-semibold text-sm mt-1">{pkg.subtitle}</p>
-                    </div>
-
-                    <div className="-mt-9 flex justify-center">
-                      <div className="w-[96px] h-[96px] bg-black text-white rounded-full border-4 border-primary flex items-center justify-center">
-                        {pkg.icon}
-                      </div>
-                    </div>
-
-                    <div className="px-6 pb-5 pt-4">
-                      <div className="text-center border-b border-primary/50 pb-3 mb-4">
-                        <p className="text-4xl font-extrabold text-gray-900">
-                          {pkg.price}<span className="text-3xl text-gray-700">{pkg.period}</span>
-                        </p>
-                        <p className="font-bold text-gray-900">{pkg.billed}</p>
-                      </div>
-
-                      <ul className="space-y-2 min-h-[260px]">
-                        {pkg.features.map((feature, index) => (
-                          <li key={index} className="flex items-start gap-2 text-sm text-gray-800 leading-snug">
-                            <CheckCircle2 size={16} className="text-primary mt-0.5 flex-shrink-0" />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <a
-                        href={planImage}
-                        download={pkg.downloadName}
-                        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-primary hover:bg-primary-600 text-white font-extrabold text-2xl py-2.5 transition-all duration-300"
-                      >
-                        GET STARTED
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {NIGHTPULSE_PLANS.map((plan) => (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => downloadPlanPdf(plan)}
+                  className="bg-white border-2 border-gray-200 hover:border-primary hover:shadow-lg rounded-lg p-6 text-center transition-all duration-300"
+                >
+                  <Download className="text-primary mx-auto mb-2" size={24} />
+                  <span className="block font-bold text-lg">{plan.title}</span>
+                  <span className="block text-gray-600 text-sm">{formatTHB(plan.price)}/month</span>
+                </button>
+              ))}
             </div>
 
             <div className="bg-gradient-to-r from-primary/10 to-orange-100 p-6 rounded-lg border border-primary">
@@ -644,6 +556,12 @@ const NightPulse = () => {
                 >
                   Schedule a Demo
                 </button>
+                <a
+                  href="#pricing"
+                  className="inline-flex items-center justify-center bg-primary hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300"
+                >
+                  View Pricing
+                </a>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -730,6 +648,8 @@ const NightPulse = () => {
           </div>
         </div>
       </section>
+
+      <NightPulsePricing onGetStarted={() => setIsModalOpen(true)} />
 
       {/* New Feature: Shisha Timing - Auto Coal Change KOT */}
       <section className="relative py-20 bg-gradient-to-br from-orange-50 via-white to-orange-50 overflow-hidden">

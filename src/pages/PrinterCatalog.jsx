@@ -1,7 +1,11 @@
 import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, CheckCircle, Zap, Package, Phone, ShoppingBag, UtensilsCrossed, Warehouse, HeartPulse, FileText, Smartphone, Store, Truck } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { ChevronLeft, ChevronRight, CheckCircle, Zap, Package, Phone, ShoppingBag, UtensilsCrossed, Warehouse, HeartPulse, FileText, Smartphone, Store, Truck, Download } from 'lucide-react'
 import ShareSection from '../components/ShareSection'
+import { PRINTERS, priceLabel } from '../data/hardware'
+import { downloadPrinterPdf } from '../utils/specSheetPdf'
+import { orderViaChat } from '../lib/orderChat'
 import printerImg1 from '../assets/img/reciept printer/1.jpg'
 import printerImg2 from '../assets/img/reciept printer/2.jpg'
 import printerImg3 from '../assets/img/reciept printer/3.jpg'
@@ -14,11 +18,33 @@ import appPopupStores from '../assets/img/reciept printer/Pop-up stores and kios
 import appRestaurant from '../assets/img/reciept printer/Restaurant counter receipts.webp'
 import appRetail from '../assets/img/reciept printer/Retail checkout counters.jpg'
 
+// Turns a priced printer into the shape this page displays.
+const pricedPrinter = (item, applications) => ({
+  ...item,
+  pricing: priceLabel(item),
+  specs: Object.entries(item.specifications).map(([label, value]) => ({ label, value })),
+  applications,
+  packaging: null
+})
+
 const PrinterCatalog = () => {
-  const [selectedPrinter, setSelectedPrinter] = useState(0)
+  const [searchParams] = useSearchParams()
+  const [selectedPrinter, setSelectedPrinter] = useState(() =>
+    Math.max(0, Object.keys(PRINTERS).indexOf(searchParams.get('model')))
+  )
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const printers = [
+    pricedPrinter(PRINTERS['cashier-printer'], [
+      { text: 'Restaurant counter receipts', icon: UtensilsCrossed, image: appRestaurant },
+      { text: 'Retail checkout counters', icon: ShoppingBag, image: appRetail },
+      { text: 'Pop-up stores and kiosks', icon: Store, image: appPopupStores }
+    ]),
+    pricedPrinter(PRINTERS['kitchen-printer'], [
+      { text: 'Restaurant kitchen orders', icon: UtensilsCrossed, image: appRestaurant },
+      { text: 'Orders sent from mobile and tablet POS', icon: Smartphone, image: appMobilePOS },
+      { text: 'Delivery and takeaway orders', icon: Truck, image: appPopupStores }
+    ]),
     {
       id: 'yhd-8390',
       name: '80mm Desktop Direct Thermal Receipt Printer',
@@ -97,6 +123,12 @@ const PrinterCatalog = () => {
 
   const printer = printers[selectedPrinter]
 
+  // Opens Clario with this printer attached; without the chat the link goes to the contact page.
+  const handleOrder = (event) => {
+    const opened = orderViaChat({ title: printer.name, price: printer.pricing, items: [`1 x ${printer.name}`], image: printer.images[0] })
+    if (opened) event.preventDefault()
+  }
+
   return (
     <div>
       <Helmet>
@@ -155,6 +187,11 @@ const PrinterCatalog = () => {
                     <div className={`text-xs mt-1 ${selectedPrinter === idx ? 'text-orange-100' : 'text-gray-500'}`}>
                       {item.name}
                     </div>
+                    {item.price && (
+                      <div className={`text-sm font-bold mt-1 ${selectedPrinter === idx ? 'text-white' : 'text-orange-600'}`}>
+                        {item.pricing}
+                      </div>
+                    )}
                   </button>
                 ))}
               </div>
@@ -191,7 +228,7 @@ const PrinterCatalog = () => {
                           key={idx}
                           onClick={() => setCurrentImageIndex(idx)}
                           className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                            idx === currentImageIndex ? 'bg-orange-600 w-6' : 'bg-white/70 hover:bg-white'
+                            idx === currentImageIndex ? 'bg-orange-600 w-6' : 'bg-gray-300 hover:bg-gray-400'
                           }`}
                           aria-label={`Go to image ${idx + 1}`}
                         />
@@ -217,10 +254,21 @@ const PrinterCatalog = () => {
                     ))}
                   </div>
 
+                  {printer.price && (
+                    <button
+                      type="button"
+                      onClick={() => downloadPrinterPdf(printer)}
+                      className="mb-4 w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+                    >
+                      <Download size={18} />
+                      Download Spec Sheet (PDF)
+                    </button>
+                  )}
+
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <a href="/contact" className="btn-primary inline-flex items-center justify-center gap-2">
+                    <a href="/contact" onClick={printer.price ? handleOrder : undefined} className="btn-primary inline-flex items-center justify-center gap-2">
                       <Zap size={18} />
-                      Request Quote
+                      {printer.price ? 'Order Now' : 'Request Quote'}
                     </a>
                     <a href="/contact" className="border-2 border-orange-500 text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-orange-50 transition-colors inline-flex items-center justify-center gap-2">
                       <Phone size={18} />
