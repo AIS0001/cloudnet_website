@@ -43,6 +43,7 @@ export default function Visitors() {
       <PageBanner title="Visitors" subtitle="People who accepted cookies on the website" />
       <form className="card" onSubmit={(e) => { e.preventDefault(); set(text); }}>
         <div className="chips">
+          <button type="button" className={`chip${!params.get('from') && !params.get('to') ? ' sel' : ''}`} onClick={() => set({ from: '', to: '' })}>All</button>
           {PRESETS.map(([label, range]) => {
             const [from, to] = range();
             const selected = params.get('from') === from && params.get('to') === to;

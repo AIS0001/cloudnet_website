@@ -119,6 +119,36 @@ class _VisitorsScreenState extends State<VisitorsScreen> {
             final total = toInt(data['total']);
             final pages = math.max(1, (total / math.max(1, toInt(data['pageSize']))).ceil());
             return [
+              // Quick date filters, always visible so today's visitors are one tap away.
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 7),
+                    child: ChoiceChip(
+                      label: const Text('All'),
+                      selected: !_filters.containsKey('from') && !_filters.containsKey('to'),
+                      onSelected: (_) {
+                        _filters = {..._filters}..remove('from')..remove('to');
+                        _apply();
+                      },
+                    ),
+                  ),
+                  for (final p in _presets.entries)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 7),
+                      child: ChoiceChip(
+                        label: Text(p.key),
+                        selected: _filters['from'] == p.value()[0] && _filters['to'] == p.value()[1],
+                        onSelected: (_) {
+                          _filters = {..._filters, 'from': p.value()[0], 'to': p.value()[1]};
+                          _apply();
+                        },
+                      ),
+                    ),
+                ]),
+              ),
               Padding(padding: const EdgeInsets.only(bottom: 8), child: muted('$total visitor(s) · people who accepted cookies on the website')),
               if (visitors.isEmpty) emptyNote('No visitors match. Visits are recorded once the website is connected and a visitor accepts cookies.'),
               for (final v in visitors)

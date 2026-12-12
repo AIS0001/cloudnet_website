@@ -17,6 +17,8 @@ import Aeo from './pages/Aeo';
 import Geo from './pages/Geo';
 import Company from './pages/Company';
 import Staff from './pages/Staff';
+import Jobs from './pages/Jobs';
+import JobEdit from './pages/JobEdit';
 import AiAssistant from './pages/AiAssistant';
 import Profile from './pages/Profile';
 
@@ -55,6 +57,9 @@ export default function App() {
         <Route path="/geo" element={manager(<Geo />)} />
         <Route path="/company" element={manager(<Company />)} />
         <Route path="/staff" element={manager(<Staff />)} />
+        <Route path="/jobs" element={manager(<Jobs />)} />
+        <Route path="/jobs/new" element={manager(<JobEdit />)} />
+        <Route path="/jobs/:id" element={manager(<JobEdit />)} />
         <Route path="/ai" element={manager(<AiAssistant />)} />
         <Route path="/profile" element={<Profile />} />
       </Route>

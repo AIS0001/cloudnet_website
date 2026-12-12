@@ -138,8 +138,71 @@ const TABLES = [
     v MEDIUMTEXT NOT NULL,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
   ) CHARACTER SET utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS web_jobs (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    slug VARCHAR(120) NOT NULL UNIQUE,
+    title VARCHAR(160) NOT NULL,
+    department VARCHAR(80) NULL,
+    location VARCHAR(160) NOT NULL,
+    job_type VARCHAR(40) NOT NULL DEFAULT 'Full-time',
+    work_mode VARCHAR(20) NULL,
+    experience VARCHAR(80) NULL,
+    salary VARCHAR(120) NULL,
+    openings SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    summary VARCHAR(400) NOT NULL,
+    description TEXT NULL,
+    responsibilities TEXT NULL,
+    requirements TEXT NULL,
+    benefits TEXT NULL,
+    apply_email VARCHAR(190) NULL,
+    featured TINYINT(1) NOT NULL DEFAULT 0,
+    status ENUM('draft','open','closed') NOT NULL DEFAULT 'draft',
+    closing_date DATE NULL,
+    published_at DATETIME NULL,
+    created_by INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX (status, closing_date)
+  ) CHARACTER SET utf8mb4`,
 ];
 const ALTERS = [];
+
+/** The three vacancies that used to be written into the website, so the Jobs page is not empty after the first start. */
+const STARTER_JOBS = [
+  {
+    slug: 'sales-marketing-field-job', title: 'Sales Marketing (Field Job)', department: 'Sales & Marketing', location: 'Bangkok / Phuket / Pattaya',
+    job_type: 'Full-time', work_mode: 'Field work', salary: 'Salary as per experience + incentives', featured: 1,
+    summary: 'Drive business growth by finding new customers in the market through online and offline channels while supporting existing clients.',
+    responsibilities: ['Generate new leads from online and offline market channels', 'Visit prospects, present company solutions, and close opportunities', 'Build long-term customer relationships and provide post-sales support', 'Coordinate with internal teams to deliver excellent service quality', 'Maintain lead pipeline reports and weekly market activity updates'],
+    requirements: ['Strong communication and negotiation skills', 'Experience in B2B sales/marketing is preferred', 'Comfortable with field visits and client meetings', 'Basic understanding of software/POS solutions is a plus', 'Motivated, target-driven, and customer-focused approach'],
+  },
+  {
+    slug: 'calling-reception-staff', title: 'Calling / Reception Staff', department: 'Customer Support', location: 'Bangkok / Pattaya (On-site)',
+    job_type: 'Full-time', work_mode: 'On-site', salary: 'Salary as per experience', featured: 0,
+    summary: 'Handle inbound and outbound calls, follow up with leads provided by the company, and manage customer service calls professionally.',
+    responsibilities: ['Take follow-up calls with leads and customers provided by the company', 'Manage incoming calls and respond to customer service queries', 'Maintain accurate records of calls, leads, and follow-up status', 'Coordinate with sales and support teams on customer requirements', 'Provide a polite and professional first point of contact for the company'],
+    requirements: ['Good communication skills in English and Thai', 'Prior experience in telecalling, reception, or customer support is a plus', 'Comfortable handling a high volume of calls daily', 'Well-organized with good follow-up and record-keeping habits', 'Friendly, patient, and customer-focused attitude'],
+  },
+  {
+    slug: 'android-ios-developer', title: 'Android / iOS Developer', department: 'Engineering', location: 'Thailand (On-site / Hybrid based on project)',
+    job_type: 'Full-time', work_mode: 'Hybrid', salary: 'Salary as per experience', featured: 0,
+    summary: 'Build and maintain mobile applications for business operations, POS integrations, and customer-facing digital solutions.',
+    responsibilities: ['Develop, test, and deploy Android and/or iOS applications', 'Integrate mobile apps with APIs, cloud services, and backend systems', 'Optimize app performance, reliability, and UX', 'Collaborate with product, design, and QA teams', 'Troubleshoot production issues and release updates regularly'],
+    requirements: ['Hands-on app development experience in Android or iOS', 'Strong understanding of API integration and mobile app architecture', 'Knowledge of version control tools and collaborative workflows', 'Ability to write clean, maintainable, and scalable code', 'Experience with POS, payment, or business apps is a plus'],
+  },
+];
+
+/** Runs once. Afterwards the vacancies belong to the admin panel, so deleting them there is permanent. */
+async function seedJobs(log) {
+  if (await row("SELECT k FROM web_settings WHERE k='jobs_seeded'")) return;
+  if (!(await row('SELECT id FROM web_jobs LIMIT 1'))) {
+    for (const job of STARTER_JOBS) {
+      await run('INSERT INTO web_jobs SET ?', [{ ...job, responsibilities: job.responsibilities.join('\n'), requirements: job.requirements.join('\n'), status: 'open', published_at: new Date() }]);
+    }
+    log('+ added the starter job vacancies');
+  }
+  await run("INSERT INTO web_settings (k, v) VALUES ('jobs_seeded', '1')");
+}
 
 async function seedAdmin(log) {
   if (await row("SELECT id FROM web_users WHERE role='admin' LIMIT 1")) return;
@@ -175,6 +238,7 @@ async function migrate({ log = console.log } = {}) {
     }
   }
   await seedAdmin(log);
+  await seedJobs(log);
 }
 
 module.exports = { migrate };

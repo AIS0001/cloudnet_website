@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, ChevronDown, MessageCircle, MessageSquare } from 'lucide-react'
+import { Menu, X, ChevronDown, MessageCircle, MessageSquare, ArrowRight } from 'lucide-react'
 import mainLogo from '../assets/img/3840x2160logo-optimized.png'
 import LanguageSwitcher, { useMenuTranslator } from './LanguageSwitcher'
 
@@ -54,15 +54,64 @@ const Navbar = () => {
     { path: '/products/barcode-scanner', label: t('Barcode Scanner', 'เครื่องสแกนบาร์โค้ด') }
   ]
 
+  const isActive = (path) => location.pathname === path
+
+  const desktopLink = (active) =>
+    `group/link relative px-3 py-2 text-[15px] font-medium transition-colors duration-300 ${
+      active ? 'text-white' : 'text-gray-300 hover:text-white'
+    }`
+
+  const Underline = ({ active }) => (
+    <span
+      className={`absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 origin-left transition-transform duration-300 ${
+        active ? 'scale-x-100' : 'scale-x-0 group-hover/link:scale-x-100'
+      }`}
+    />
+  )
+
+  const DropdownItem = ({ item }) => (
+    <Link
+      to={item.path}
+      className={`group/item flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-all duration-200 hover:bg-white/10 hover:translate-x-0.5 ${
+        isActive(item.path) ? 'text-primary-400 font-semibold bg-white/5' : 'text-gray-300 hover:text-white'
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full transition-all duration-200 ${
+        isActive(item.path) ? 'bg-primary' : 'bg-white/20 group-hover/item:bg-primary group-hover/item:scale-125'
+      }`} />
+      {item.label}
+    </Link>
+  )
+
+  const dropdownPanel =
+    'absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50'
+  const dropdownBox =
+    'rounded-2xl bg-neutral-900/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/50 ring-1 ring-primary/10'
+  const sectionLabel =
+    'block px-3 pb-2 mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-400 border-b border-white/10'
+
+  const mobileLink = (active) =>
+    `flex items-center justify-between py-3 px-4 rounded-xl text-[15px] font-medium transition-colors ${
+      active ? 'bg-primary/15 text-primary-400' : 'text-gray-200 hover:bg-white/5 hover:text-white'
+    }`
+
+  const mobileSub = (path) =>
+    `block py-2.5 pl-4 pr-3 text-sm border-l-2 transition-colors ${
+      isActive(path)
+        ? 'border-primary text-primary-400 font-semibold'
+        : 'border-white/10 text-gray-400 hover:border-primary hover:text-white'
+    }`
+
   return (
     <>
-      <nav translate="no" className={`notranslate fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? 'bg-black shadow-lg py-4' : 'bg-black py-6'
+      <nav translate="no" className={`notranslate fixed w-full z-50 transition-all duration-300 backdrop-blur-xl border-b border-white/10 ${
+        scrolled ? 'bg-black/85 shadow-lg shadow-black/40 py-3' : 'bg-black/95 py-5'
       }`}>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center transition-transform duration-300 hover:scale-105">
             <img
               src={mainLogo}
               alt="CloudNet Softwares"
@@ -71,126 +120,77 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-8 whitespace-nowrap">
+          <div className="hidden md:flex items-center gap-0.5 lg:gap-1 whitespace-nowrap">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`font-medium transition-colors duration-300 ${
-                  location.pathname === link.path
-                    ? 'text-primary'
-                    : 'text-white hover:text-primary'
-                }`}
-              >
+              <Link key={link.path} to={link.path} className={desktopLink(isActive(link.path))}>
                 {link.label}
+                <Underline active={isActive(link.path)} />
               </Link>
             ))}
+
             {/* Products Dropdown */}
             <div className="relative group">
-              <button className={`font-medium transition-colors duration-300 flex items-center space-x-1 ${
-                location.pathname.includes('/products')
-                  ? 'text-primary'
-                  : 'text-white hover:text-primary'
-              }`}>
+              <button className={`${desktopLink(location.pathname.includes('/products'))} flex items-center gap-1`}>
                 <span>{t('Products', 'สินค้า')}</span>
-                <ChevronDown size={18} className="group-hover:rotate-180 transition-transform" />
+                <ChevronDown size={16} className="group-hover:rotate-180 transition-transform duration-300" />
+                <Underline active={location.pathname.includes('/products')} />
               </button>
-              <div className="absolute left-0 mt-0 w-[30rem] bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-3 z-50">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <span className="block px-3 pt-1 pb-2 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100 mb-1">{t('Software', 'ซอฟต์แวร์')}</span>
-                {softwareSubmenu.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`block px-3 py-2 rounded-md hover:bg-orange-50 hover:text-primary transition-colors ${
-                        location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                ))}
-                  </div>
-                  <div>
-                    <span className="block px-3 pt-1 pb-2 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100 mb-1">{t('Hardware', 'ฮาร์ดแวร์')}</span>
-                {hardwareSubmenu.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`block px-3 py-2 rounded-md hover:bg-orange-50 hover:text-primary transition-colors ${
-                        location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                ))}
+              <div className={`${dropdownPanel} w-[32rem]`}>
+                <div className={`${dropdownBox} p-4`}>
+                  <div className="grid grid-cols-2 gap-5">
+                    <div>
+                      <span className={sectionLabel}>{t('Software', 'ซอฟต์แวร์')}</span>
+                      {softwareSubmenu.map((item) => <DropdownItem key={item.path} item={item} />)}
+                    </div>
+                    <div>
+                      <span className={sectionLabel}>{t('Hardware', 'ฮาร์ดแวร์')}</span>
+                      {hardwareSubmenu.map((item) => <DropdownItem key={item.path} item={item} />)}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <Link
-              to="/clario-ai"
-              className={`font-medium transition-colors duration-300 ${
-                location.pathname === '/clario-ai'
-                  ? 'text-primary'
-                  : 'text-white hover:text-primary'
-              }`}
-            >
+            <Link to="/clario-ai" className={`${desktopLink(isActive('/clario-ai'))} flex items-center gap-1.5`}>
               Clario AI
+              <span className="rounded-full bg-primary/20 text-primary-400 text-[10px] font-bold px-1.5 py-0.5 leading-none">AI</span>
+              <Underline active={isActive('/clario-ai')} />
             </Link>
 
             {/* Resources Dropdown */}
             <div className="relative group">
-              <button className={`font-medium transition-colors duration-300 flex items-center space-x-1 ${
-                location.pathname.includes('/resources')
-                  ? 'text-primary'
-                  : 'text-white hover:text-primary'
-              }`}>
+              <button className={`${desktopLink(location.pathname.includes('/resources'))} flex items-center gap-1`}>
                 <span>{t('Resources', 'แหล่งข้อมูล')}</span>
-                <ChevronDown size={18} className="group-hover:rotate-180 transition-transform" />
+                <ChevronDown size={16} className="group-hover:rotate-180 transition-transform duration-300" />
+                <Underline active={location.pathname.includes('/resources')} />
               </button>
-              <div className="absolute left-0 mt-0 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
-                {resourcesSubmenu.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`block px-4 py-3 hover:bg-orange-50 hover:text-primary transition-colors ${
-                      location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+              <div className={`${dropdownPanel} w-64`}>
+                <div className={`${dropdownBox} p-2`}>
+                  {resourcesSubmenu.map((item) => <DropdownItem key={item.path} item={item} />)}
+                </div>
               </div>
             </div>
 
-            <Link
-              to="/jobs-vacancy"
-              className={`font-medium transition-colors duration-300 ${
-                location.pathname === '/jobs-vacancy'
-                  ? 'text-primary'
-                  : 'text-white hover:text-primary'
-              }`}
-            >
+            <Link to="/jobs-vacancy" className={desktopLink(isActive('/jobs-vacancy'))}>
               {t('Jobs/Vacancy', 'ร่วมงานกับเรา')}
+              <Underline active={isActive('/jobs-vacancy')} />
             </Link>
-            
-            <Link
-              to="/contact"
-              className={`font-medium transition-colors duration-300 ${
-                location.pathname === '/contact'
-                  ? 'text-primary'
-                  : 'text-white hover:text-primary'
-              }`}
-            >
+
+            <Link to="/contact" className={desktopLink(isActive('/contact'))}>
               {t('Contact', 'ติดต่อเรา')}
+              <Underline active={isActive('/contact')} />
             </Link>
+
+            <div className="mx-2 h-6 w-px bg-white/15" />
 
             <LanguageSwitcher />
 
-            <Link to="/contact" className="btn-primary">
+            <Link
+              to="/contact"
+              className="ml-2 group/cta inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:shadow-primary/50 hover:-translate-y-0.5"
+            >
               {t('Get Started', 'เริ่มต้นใช้งาน')}
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
             </Link>
           </div>
 
@@ -199,72 +199,56 @@ const Navbar = () => {
             <LanguageSwitcher />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white"
+              aria-label="Toggle menu"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10"
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden mt-4 pb-4 bg-white rounded-lg shadow-lg">
+          <div className="md:hidden mt-4 max-h-[75vh] overflow-y-auto space-y-1 rounded-2xl border border-white/10 bg-neutral-900/95 p-2 shadow-2xl animate-fade-in">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsOpen(false)}
-                className={`block py-3 px-4 ${
-                  location.pathname === link.path
-                    ? 'text-primary bg-orange-50'
-                    : 'text-gray-700 hover:text-primary hover:bg-gray-50'
-                }`}
+                className={mobileLink(isActive(link.path))}
               >
                 {link.label}
               </Link>
             ))}
+
             {/* Mobile Products Menu */}
             <button
               onClick={() => setIsMobileProductsOpen(!isMobileProductsOpen)}
-              className="w-full text-left py-3 px-4 text-gray-700 hover:text-primary hover:bg-gray-50 flex items-center justify-between font-medium"
+              className={`w-full ${mobileLink(location.pathname.includes('/products'))}`}
             >
               <span>{t('Products', 'สินค้า')}</span>
-              <ChevronDown size={18} className={`transform transition-transform ${isMobileProductsOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown size={18} className={`transition-transform ${isMobileProductsOpen ? 'rotate-180' : ''}`} />
             </button>
             {isMobileProductsOpen && (
-              <div className="bg-orange-50">
-                <span className="block pt-2 pb-1 px-8 text-xs font-bold uppercase tracking-wider text-gray-400">{t('Software', 'ซอฟต์แวร์')}</span>
+              <div className="ml-4 mb-2">
+                <span className="block pt-2 pb-1 pl-4 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-400">{t('Software', 'ซอฟต์แวร์')}</span>
                 {softwareSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
-                    onClick={() => {
-                      setIsOpen(false)
-                      setIsMobileProductsOpen(false)
-                    }}
-                    className={`block py-3 px-8 ${
-                      location.pathname === item.path
-                        ? 'text-primary font-semibold'
-                        : 'text-gray-700 hover:text-primary'
-                    }`}
+                    onClick={() => { setIsOpen(false); setIsMobileProductsOpen(false) }}
+                    className={mobileSub(item.path)}
                   >
                     {item.label}
                   </Link>
                 ))}
-                <span className="block pt-2 pb-1 px-8 text-xs font-bold uppercase tracking-wider text-gray-400">{t('Hardware', 'ฮาร์ดแวร์')}</span>
+                <span className="block pt-3 pb-1 pl-4 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-400">{t('Hardware', 'ฮาร์ดแวร์')}</span>
                 {hardwareSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
-                    onClick={() => {
-                      setIsOpen(false)
-                      setIsMobileProductsOpen(false)
-                    }}
-                    className={`block py-3 px-8 ${
-                      location.pathname === item.path
-                        ? 'text-primary font-semibold'
-                        : 'text-gray-700 hover:text-primary'
-                    }`}
+                    onClick={() => { setIsOpen(false); setIsMobileProductsOpen(false) }}
+                    className={mobileSub(item.path)}
                   >
                     {item.label}
                   </Link>
@@ -275,11 +259,7 @@ const Navbar = () => {
             <Link
               to="/clario-ai"
               onClick={() => setIsOpen(false)}
-              className={`block py-3 px-4 ${
-                location.pathname === '/clario-ai'
-                  ? 'text-primary bg-orange-50'
-                  : 'text-gray-700 hover:text-primary hover:bg-gray-50'
-              }`}
+              className={mobileLink(isActive('/clario-ai'))}
             >
               Clario AI
             </Link>
@@ -287,21 +267,19 @@ const Navbar = () => {
             {/* Mobile Resources Menu */}
             <button
               onClick={() => setIsMobileResourcesOpen(!isMobileResourcesOpen)}
-              className="w-full text-left py-3 px-4 text-gray-700 hover:text-primary hover:bg-gray-50 flex items-center justify-between font-medium"
+              className={`w-full ${mobileLink(location.pathname.includes('/resources'))}`}
             >
               <span>{t('Resources', 'แหล่งข้อมูล')}</span>
-              <ChevronDown size={18} className={`transform transition-transform ${isMobileResourcesOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown size={18} className={`transition-transform ${isMobileResourcesOpen ? 'rotate-180' : ''}`} />
             </button>
             {isMobileResourcesOpen && (
-              <div className="bg-orange-50">
+              <div className="ml-4 mb-2">
                 {resourcesSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
                     onClick={() => { setIsOpen(false); setIsMobileResourcesOpen(false) }}
-                    className={`block py-3 px-8 ${
-                      location.pathname === item.path ? 'text-primary font-semibold' : 'text-gray-700 hover:text-primary'
-                    }`}
+                    className={mobileSub(item.path)}
                   >
                     {item.label}
                   </Link>
@@ -312,30 +290,27 @@ const Navbar = () => {
             <Link
               to="/jobs-vacancy"
               onClick={() => setIsOpen(false)}
-              className={`block py-3 px-4 ${
-                location.pathname === '/jobs-vacancy'
-                  ? 'text-primary bg-orange-50'
-                  : 'text-gray-700 hover:text-primary hover:bg-gray-50'
-              }`}
+              className={mobileLink(isActive('/jobs-vacancy'))}
             >
               {t('Jobs/Vacancy', 'ร่วมงานกับเรา')}
             </Link>
-            
+
             <Link
               to="/contact"
               onClick={() => setIsOpen(false)}
-              className={`block py-3 px-4 ${
-                location.pathname === '/contact'
-                  ? 'text-primary bg-orange-50'
-                  : 'text-gray-700 hover:text-primary hover:bg-gray-50'
-              }`}
+              className={mobileLink(isActive('/contact'))}
             >
               {t('Contact', 'ติดต่อเรา')}
             </Link>
-            
-            <div className="px-4 pt-3">
-              <Link to="/contact" className="btn-primary w-full text-center block" onClick={() => setIsOpen(false)}>
+
+            <div className="pt-2">
+              <Link
+                to="/contact"
+                onClick={() => setIsOpen(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-primary-600 py-3 font-semibold text-white shadow-lg shadow-primary/30"
+              >
                 {t('Get Started', 'เริ่มต้นใช้งาน')}
+                <ArrowRight size={18} />
               </Link>
             </div>
           </div>

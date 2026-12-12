@@ -1,15 +1,21 @@
 import { Helmet } from 'react-helmet-async'
-import HeroSlider from '../components/HeroSlider'
-import { Code2, Globe, Smartphone, Database, Cloud, Shield, ArrowRight, CheckCircle2, Network } from 'lucide-react'
+import { Code2, Globe, Smartphone, Database, Cloud, Shield, ArrowRight, Network } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import AnimatedCounter from '../components/animations/AnimatedCounter'
 import JourneyProgress from '../components/animations/JourneyProgress'
+import { EnableMotion, RevealCard } from '../components/animations/Motion'
 import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackground'
 import EcosystemNetwork from '../components/cloudnet/EcosystemNetwork'
-import DataFlowSection from '../components/cloudnet/DataFlowSection'
 import AIEngineReveal from '../components/cloudnet/AIEngineReveal'
-import JourneyPath from '../components/cloudnet/JourneyPath'
+import HomeHero from '../components/home/HomeHero'
+import NightPulseProcess from '../components/home/NightPulseProcess'
+import SoftwareShowcase from '../components/home/SoftwareShowcase'
+import SolutionFinder from '../components/home/SolutionFinder'
+import HardwareOffer from '../components/home/HardwareOffer'
+import PlansTeaser from '../components/home/PlansTeaser'
+import HomeCta from '../components/home/HomeCta'
+import { ScrollRocket } from '../components/home/Cosmos'
 
 const SectionKicker = ({ stage, label }) => (
   <ScrollReveal direction="none" className="text-center mb-4">
@@ -24,32 +30,32 @@ const SectionKicker = ({ stage, label }) => (
 const Home = () => {
   const services = [
     {
-      icon: <Code2 size={40} />,
+      icon: <Code2 size={32} />,
       title: "Custom Software Development",
       description: "Tailored solutions built to meet your specific business needs"
     },
     {
-      icon: <Globe size={40} />,
+      icon: <Globe size={32} />,
       title: "Web Development",
       description: "Modern, responsive websites that engage and convert"
     },
     {
-      icon: <Smartphone size={40} />,
+      icon: <Smartphone size={32} />,
       title: "Mobile Apps",
       description: "Native and cross-platform mobile applications"
     },
     {
-      icon: <Cloud size={40} />,
+      icon: <Cloud size={32} />,
       title: "Cloud Solutions",
       description: "Scalable cloud infrastructure and migration services"
     },
     {
-      icon: <Database size={40} />,
+      icon: <Database size={32} />,
       title: "Data Analytics",
       description: "Transform your data into actionable insights"
     },
     {
-      icon: <Shield size={40} />,
+      icon: <Shield size={32} />,
       title: "Cybersecurity",
       description: "Protect your digital assets with robust security"
     }
@@ -62,16 +68,8 @@ const Home = () => {
     { number: "30+", label: "Team Members" }
   ]
 
-  const features = [
-    "Agile Development Methodology",
-    "24/7 Technical Support",
-    "Scalable Architecture",
-    "Clean & Maintainable Code",
-    "Performance Optimization",
-    "Regular Updates & Maintenance"
-  ]
-
   return (
+    <EnableMotion>
     <div>
       <Helmet>
         <title>CloudNet Softwares - POS & ERP Solutions | Business Software</title>
@@ -85,9 +83,27 @@ const Home = () => {
       </Helmet>
       {/* Scroll progress through the CloudNet journey */}
       <JourneyProgress />
+      <ScrollRocket />
 
-      {/* Hero Slider */}
-      <HeroSlider />
+      <HomeHero />
+      <NightPulseProcess />
+      <SoftwareShowcase />
+      <SolutionFinder />
+
+      {/* Numbers */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-primary to-orange-500 py-14">
+        <div aria-hidden="true" className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: 'radial-gradient(#fff 1.5px, transparent 1.5px)', backgroundSize: '24px 24px' }} />
+        <div className="container relative mx-auto px-4">
+          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+            {stats.map((stat, index) => (
+              <ScrollReveal key={index} direction="up" delay={index * 0.08} className="text-white">
+                <AnimatedCounter value={stat.number} className="mb-2 block text-4xl font-bold md:text-5xl" />
+                <p className="text-lg opacity-90">{stat.label}</p>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CloudNet Ecosystem Section */}
       <section className="relative py-24 bg-slate-950 overflow-hidden">
@@ -95,7 +111,7 @@ const Home = () => {
         <div className="container mx-auto px-4 relative">
           <SectionKicker stage="Cloud" />
           <ScrollReveal className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="[text-wrap:balance] text-3xl md:text-5xl font-bold text-white mb-4">
               One Ecosystem. <span className="text-primary">Every Business Need.</span>
             </h2>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto">
@@ -107,97 +123,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* About Our Work Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <ScrollReveal direction="left">
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">Software</span>
-              <h2 className="section-title">
-                About Our <span className="text-primary">Work</span>
-              </h2>
-              <p className="section-subtitle">
-                Delivering Excellence Through Innovation
-              </p>
-              <p className="text-gray-600 mb-6 leading-relaxed">
-                At CloudNet Softwares, we're passionate about creating innovative software solutions that 
-                drive business growth. Our team of expert developers, designers, and strategists work 
-                collaboratively to transform your ideas into powerful digital products.
-              </p>
-              <p className="text-gray-600 mb-8 leading-relaxed">
-                We combine cutting-edge technology with industry best practices to deliver solutions 
-                that are not only functional but also scalable, secure, and user-friendly. Our commitment 
-                to quality and client satisfaction sets us apart in the software development industry.
-              </p>
-              <div className="grid grid-cols-2 gap-4 mb-8">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-center space-x-2">
-                    <CheckCircle2 size={20} className="text-primary flex-shrink-0" />
-                    <span className="text-gray-700">{feature}</span>
-                  </div>
-                ))}
-              </div>
-              <Link to="/about" className="btn-primary inline-flex items-center space-x-2">
-                <span>Learn More About Us</span>
-                <ArrowRight size={20} />
-              </Link>
-            </ScrollReveal>
-            <ScrollReveal direction="right" className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop"
-                  alt="Team Collaboration"
-                  className="w-full h-auto"
-                />
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
-              </div>
-              <div className="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-xl">
-                <div className="flex items-center space-x-4">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
-                    <CheckCircle2 size={32} className="text-white" />
-                  </div>
-                  <div>
-                    <p className="text-3xl font-bold text-gray-900">100%</p>
-                    <p className="text-gray-600">Client Satisfaction</p>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-r from-primary to-orange-500">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, index) => (
-              <ScrollReveal key={index} direction="up" delay={index * 0.08} className="text-white">
-                <AnimatedCounter value={stat.number} className="block text-4xl md:text-5xl font-bold mb-2" />
-                <p className="text-lg opacity-90">{stat.label}</p>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Data Section */}
-      <section className="relative py-24 bg-slate-950 overflow-hidden">
-        <CloudNetworkBackground density="low" />
-        <div className="container mx-auto px-4 relative">
-          <SectionKicker stage="Data" />
-          <ScrollReveal className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-              Your Business Generates Data <span className="text-primary">Every Day</span>
-            </h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              CloudNet brings it all together - sales, inventory, access, and customer activity, from every
-              connected product, in one place.
-            </p>
-          </ScrollReveal>
-          <DataFlowSection />
-        </div>
-      </section>
+      <HardwareOffer />
 
       {/* CloudNet AI Engine Reveal */}
       <section className="relative py-24 bg-slate-950 overflow-hidden">
@@ -217,73 +143,39 @@ const Home = () => {
         </div>
       </section>
 
-      {/* From Data to Decisions */}
-      <section className="py-24 bg-slate-950">
-        <div className="container mx-auto px-4">
-          <SectionKicker stage="Intelligence → Growth" />
-          <ScrollReveal className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-              From Data to <span className="text-primary">Decisions</span>
-            </h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              This is how CloudNet turns everyday business activity into growth.
-            </p>
-          </ScrollReveal>
-          <JourneyPath />
-        </div>
-      </section>
+      <PlansTeaser />
 
-      {/* Services Section */}
-      <section className="py-20 bg-gray-50">
+      {/* Custom development */}
+      <section className="bg-gray-50 py-20">
         <div className="container mx-auto px-4">
-          <ScrollReveal className="text-center mb-16">
-            <h2 className="section-title">
-              Our <span className="text-primary">Services</span>
+          <ScrollReveal className="mx-auto mb-12 max-w-3xl text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Need something special?</span>
+            <h2 className="[text-wrap:balance] mt-3 text-3xl font-bold text-gray-900 md:text-4xl">
+              We also build <span className="text-primary">custom software</span>
             </h2>
-            <p className="section-subtitle">
-              Comprehensive Software Solutions for Every Need
-            </p>
+            <p className="mt-3 text-lg text-gray-600">Websites, mobile apps, cloud and data work, designed around how your business runs.</p>
           </ScrollReveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {services.map((service, index) => (
-              <ScrollReveal key={index} delay={(index % 3) * 0.1}>
-                <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group h-full">
-                  <div className="text-primary mb-4 group-hover:scale-110 transition-transform duration-300">
-                    {service.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-gray-900">{service.title}</h3>
-                  <p className="text-gray-600 mb-4">{service.description}</p>
-                  <Link to="/services" className="text-primary font-medium inline-flex items-center space-x-2 hover:space-x-3 transition-all">
-                    <span>Learn More</span>
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </ScrollReveal>
+              <RevealCard key={service.title} index={index} columns={6}>
+                <Link to="/services" className="group flex h-full flex-col items-center rounded-2xl border border-gray-100 bg-white p-5 text-center shadow-md transition-shadow hover:shadow-xl">
+                  <span className="mb-3 text-primary transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6">{service.icon}</span>
+                  <span className="text-sm font-semibold text-gray-900">{service.title}</span>
+                </Link>
+              </RevealCard>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-primary hover:gap-3 transition-all">
+              All services <ArrowRight size={18} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-white">
-        <ScrollReveal className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Start Your <span className="text-primary">Project?</span>
-          </h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Let's collaborate to bring your vision to life with cutting-edge technology and expert development.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/contact" className="btn-primary">
-              Get in Touch
-            </Link>
-            <Link to="/portfolio" className="btn-outline">
-              View Our Work
-            </Link>
-          </div>
-        </ScrollReveal>
-      </section>
+      <HomeCta />
     </div>
+    </EnableMotion>
   )
 }
 

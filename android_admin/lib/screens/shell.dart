@@ -13,6 +13,7 @@ import 'content/company.dart';
 import 'content/geo.dart';
 import 'content/seo.dart';
 import 'dashboard.dart';
+import 'jobs.dart';
 import 'leads.dart';
 import 'manage.dart';
 import 'visitors.dart';
@@ -104,6 +105,7 @@ class _ShellState extends State<Shell> {
                 section('Manage'),
                 link(Icons.apartment, 'Company', () => _open(const CompanyScreen())),
                 link(Icons.group_outlined, 'Staff', () => _open(const StaffScreen())),
+                link(Icons.work_outline, 'Jobs / Vacancies', () => _open(const JobsScreen())),
                 link(Icons.auto_awesome, 'Clario Assistant', () => _open(const ClarioScreen())),
               ],
               section('Account'),

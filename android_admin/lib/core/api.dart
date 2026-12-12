@@ -2,6 +2,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -109,6 +110,7 @@ class Session extends ChangeNotifier {
   Future<Json> post(String path, [Object? body]) => _send('POST', path, body: body ?? const <String, dynamic>{});
   Future<Json> put(String path, Object body) => _send('PUT', path, body: body);
   Future<Json> patch(String path, Object body) => _send('PATCH', path, body: body);
+  Future<Json> delete(String path) => _send('DELETE', path);
 
   Future<Json> _send(String method, String path, {Map<String, String?>? query, Object? body}) async {
     final params = <String, String>{
@@ -142,8 +144,12 @@ class Session extends ChangeNotifier {
       throw ApiError(0, 'The server did not answer in time.');
     } on ApiError {
       rethrow;
-    } catch (_) {
-      throw ApiError(0, 'Cannot reach the server at $server.');
+    } on HandshakeException catch (e) {
+      throw ApiError(0, 'Secure connection failed (certificate not trusted by this phone). Check the phone date and time, or update Android. ${e.message}');
+    } on SocketException catch (e) {
+      throw ApiError(0, 'No connection to the server (${e.message}). Check your internet connection.');
+    } catch (e) {
+      throw ApiError(0, 'Cannot reach the server (${e.runtimeType}). Check your internet connection and try again.');
     } finally {
       client.close();
     }

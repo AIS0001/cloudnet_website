@@ -13,6 +13,7 @@ router.use('/followups', require('./followups.routes'));
 router.use('/viewings', require('./viewings.routes'));
 router.use('/notifications', require('./notifications.routes'));
 router.use('/users', require('./users.routes'));
+router.use('/jobs', requireManager, require('./jobs.routes'));
 router.use('/visitors', requireManager, require('./visitors.routes'));
 router.use('/seo', requireManager, require('./seo.routes'));
 router.use('/aeo', requireManager, require('./aeo.routes'));

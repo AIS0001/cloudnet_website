@@ -18,3 +18,4 @@ exports.status = wrap(async (_req, res) => res.json({
 exports.seo = wrap(async (req, res) => res.json(await writers.writeSeo(req.body || {})));
 exports.aeo = wrap(async (req, res) => res.json(await writers.writeAeo(req.body || {})));
 exports.geo = wrap(async (req, res) => res.json(await writers.writeGeo(req.body || {})));
+exports.job = wrap(async (req, res) => res.json(await writers.writeJob(req.body || {})));
