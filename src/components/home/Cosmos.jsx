@@ -4,6 +4,7 @@
 // visitors who ask their system for reduced motion.
 import { useMemo, useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion'
+import useIsMobile from '../../lib/useIsMobile'
 
 // Small seeded random generator, so the stars stay in the same place on every render.
 const random = (seed) => () => {
@@ -22,6 +23,12 @@ const starShadows = (count, seed, width = 2400, height = 1700) => {
 
 /** The rocket: flies down the left edge as you scroll, nose down going down, nose up going back. */
 export const ScrollRocket = () => {
+  const isMobile = useIsMobile()
+  if (isMobile) return null
+  return <RocketFlight />
+}
+
+const RocketFlight = () => {
   const reduce = useReducedMotion()
   const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.6 })
@@ -90,7 +97,8 @@ const Planet = ({ className = '', size = 160, colors = 'from-orange-400 via-oran
 /** Shooting stars that streak across now and then. */
 export const ShootingStars = ({ className = '' }) => {
   const reduce = useReducedMotion()
-  if (reduce) return null
+  const isMobile = useIsMobile()
+  if (reduce || isMobile) return null
   const streaks = [
     { top: '12%', left: '8%', delay: 1.5, gap: 7 },
     { top: '30%', left: '52%', delay: 4, gap: 9 },
@@ -109,6 +117,22 @@ export const ShootingStars = ({ className = '' }) => {
 
 /** Star layers and planets that drift at different speeds while their section scrolls past. */
 export const CosmicBackdrop = ({ planets = 'finder' }) => {
+  const isMobile = useIsMobile()
+  if (isMobile) return <StaticStars />
+  return <ParallaxBackdrop planets={planets} />
+}
+
+/** Phones get one still star layer: no parallax, twinkle or planets, so scrolling stays smooth. */
+const StaticStars = () => {
+  const shadow = useMemo(() => starShadows(70, 11, 800, 1200), [])
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <span className="absolute left-0 top-0 block h-px w-px rounded-full opacity-80" style={{ boxShadow: shadow }} />
+    </div>
+  )
+}
+
+const ParallaxBackdrop = ({ planets }) => {
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -154,6 +178,12 @@ export const CosmicBackdrop = ({ planets = 'finder' }) => {
 
 /** A friendly astronaut that floats and turns as the page scrolls past. */
 export const Astronaut = ({ className = '' }) => {
+  const isMobile = useIsMobile()
+  if (isMobile) return null
+  return <FloatingAstronaut className={className} />
+}
+
+const FloatingAstronaut = ({ className }) => {
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })

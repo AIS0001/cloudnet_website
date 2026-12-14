@@ -14,7 +14,7 @@ const SolutionFinder = () => {
   return (
     <section className="relative overflow-hidden bg-slate-950 py-24">
       <CosmicBackdrop planets="finder" />
-      <div aria-hidden="true" className="absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-orange-500/15 blur-[120px]" />
+      <div aria-hidden="true" className="absolute left-1/2 top-0 hidden md:block h-80 w-[40rem] -translate-x-1/2 rounded-full bg-orange-500/15 blur-[120px]" />
       <div className="container relative mx-auto px-4">
         <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Find your solution</span>
@@ -56,9 +56,9 @@ const SolutionFinder = () => {
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="group"
               >
-                <Link to={p.to} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur transition-colors duration-300 hover:border-orange-400/50">
+                <Link to={p.to} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/90 md:bg-slate-900/80 md:backdrop-blur transition-colors duration-300 hover:border-orange-400/50">
                   <div className={`relative flex h-28 items-center justify-between overflow-hidden bg-gradient-to-br ${p.gradient} px-6`}>
-                    <div aria-hidden="true" className="absolute -right-6 -top-10 h-32 w-32 rounded-full bg-white/15 blur-xl transition-transform duration-500 group-hover:scale-150" />
+                    <div aria-hidden="true" className="absolute -right-6 -top-10 hidden md:block h-32 w-32 rounded-full bg-white/15 blur-xl transition-transform duration-500 group-hover:scale-150" />
                     <p.icon size={44} className="relative text-white drop-shadow transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
                     {p.badge && <span className="relative rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-900">{p.badge}</span>}
                   </div>

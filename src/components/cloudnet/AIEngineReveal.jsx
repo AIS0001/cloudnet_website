@@ -41,7 +41,7 @@ const AIEngineReveal = () => {
       >
         {!prefersReducedMotion && (
           <motion.div
-            className="absolute inset-0 rounded-full bg-blue-500/20 blur-3xl"
+            className="absolute inset-0 hidden md:block rounded-full bg-blue-500/20 blur-3xl"
             animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.7, 0.4] }}
             transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
           />

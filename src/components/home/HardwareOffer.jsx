@@ -17,7 +17,7 @@ const PRICES = [
 const HardwareOffer = () => (
   <section className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 py-24">
     <div aria-hidden="true" className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: 'radial-gradient(#fff 1.5px, transparent 1.5px)', backgroundSize: '26px 26px' }} />
-    <motion.div aria-hidden="true" className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-white/20 blur-3xl" animate={{ x: [0, 40, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
+    <motion.div aria-hidden="true" className="absolute -left-20 top-10 hidden md:block h-72 w-72 rounded-full bg-white/20 blur-3xl" animate={{ x: [0, 40, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
 
     <div className="container relative mx-auto px-4">
       <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -38,7 +38,7 @@ const HardwareOffer = () => (
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {PRICES.map((item, i) => (
               <motion.div key={item.label} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ delay: i * 0.1, duration: 0.5 }} whileHover={{ scale: 1.04 }}>
-                <Link to={item.to} className="block rounded-xl border border-white/30 bg-white/15 px-5 py-4 backdrop-blur transition hover:bg-white/25">
+                <Link to={item.to} className="block rounded-xl border border-white/30 bg-white/20 md:bg-white/15 px-5 py-4 md:backdrop-blur transition hover:bg-white/25">
                   <span className="block text-sm font-medium text-white/85">{item.label}</span>
                   <span className="text-2xl font-extrabold">{item.price}</span>
                 </Link>

@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import CloudNetworkBackground from '../components/cloudnet/CloudNetworkBackground'
 import { Astronaut, CosmicBackdrop, ScrollRocket } from '../components/home/Cosmos'
+import useIsMobile from '../lib/useIsMobile'
 
 // Each service gets its own planet: colours, an optional ring and a small moon.
 const services = [
@@ -92,12 +93,14 @@ const technologies = [
 
 /** A glowing planet with the service icon on it, an optional ring and a moon in orbit. */
 const PlanetVisual = ({ service, size = 'lg', float = true }) => {
-  const reduce = useReducedMotion()
+  const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
+  const reduce = reducedMotion || isMobile
   const Icon = service.icon
   const big = size === 'lg'
   return (
     <div className={`relative mx-auto aspect-square w-full ${big ? 'max-w-[380px]' : 'max-w-[150px]'}`}>
-      <div aria-hidden="true" className="absolute inset-[8%] rounded-full blur-3xl" style={{ background: service.glow }} />
+      <div aria-hidden="true" className="absolute inset-[8%] rounded-full blur-2xl md:blur-3xl" style={{ background: service.glow }} />
       {/* orbit with a small moon */}
       <motion.div aria-hidden="true" className="absolute inset-0 rounded-full border border-dashed border-white/15"
         animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}>
@@ -118,7 +121,9 @@ const PlanetVisual = ({ service, size = 'lg', float = true }) => {
 
 /** Hero artwork: every service as a small planet orbiting the CloudNet core. */
 const ServiceSystem = () => {
-  const reduce = useReducedMotion()
+  const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
+  const reduce = reducedMotion || isMobile
   const rings = [
     { size: '46%', dur: 34, items: [0, 1, 2] },
     { size: '78%', dur: 52, items: [3, 4, 5, 6, 7], reverse: true }
@@ -233,12 +238,12 @@ const Services = () => {
 
       {/* Hero */}
       <section className="relative overflow-hidden pb-24 pt-32 md:pt-36">
-        <motion.div aria-hidden="true" className="absolute -left-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-orange-500/25 blur-[120px]"
+        <motion.div aria-hidden="true" className="absolute -left-32 -top-40 hidden md:block h-[34rem] w-[34rem] rounded-full bg-orange-500/25 blur-[120px]"
           animate={{ x: [0, 60, 0], y: [0, 40, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} />
-        <motion.div aria-hidden="true" className="absolute -right-40 top-1/3 h-[36rem] w-[36rem] rounded-full bg-indigo-600/30 blur-[130px]"
+        <motion.div aria-hidden="true" className="absolute -right-40 top-1/3 hidden md:block h-[36rem] w-[36rem] rounded-full bg-indigo-600/30 blur-[130px]"
           animate={{ x: [0, -70, 0], y: [0, 50, 0] }} transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }} />
         <div aria-hidden="true" className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '56px 56px' }} />
-        <CloudNetworkBackground density="low" />
+        <div className="hidden md:block"><CloudNetworkBackground density="low" /></div>
         <CosmicBackdrop planets="hero" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950" />
 
@@ -326,7 +331,7 @@ const Services = () => {
               return (
                 <div key={service.title} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
                   <ScrollReveal direction={flip ? 'left' : 'right'} className={flip ? 'md:order-2' : ''}>
-                    <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-md md:p-10">
+                    <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-8 md:bg-white/[0.04] md:backdrop-blur-md md:p-10">
                       <span className="inline-block rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-orange-300">{service.tag}</span>
                       <h3 className="mt-4 text-3xl font-bold text-white">{service.title}</h3>
                       <p className="mt-3 mb-6 leading-relaxed text-slate-400">{service.description}</p>

@@ -9,7 +9,7 @@ import { formatTHB } from '../../data/hardware'
 
 const PlansTeaser = () => (
   <section className="relative overflow-hidden bg-white py-24">
-    <div aria-hidden="true" className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-orange-100 blur-3xl" />
+    <div aria-hidden="true" className="absolute -bottom-32 -left-24 hidden md:block h-80 w-80 rounded-full bg-orange-100 blur-3xl" />
     <div className="container relative mx-auto px-4">
       <ScrollReveal className="mx-auto mb-14 max-w-3xl text-center">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">NightPulse plans</span>

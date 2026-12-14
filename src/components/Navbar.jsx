@@ -104,8 +104,8 @@ const Navbar = () => {
 
   return (
     <>
-      <nav translate="no" className={`notranslate fixed w-full z-50 transition-all duration-300 backdrop-blur-xl border-b border-white/10 ${
-        scrolled ? 'bg-black/85 shadow-lg shadow-black/40 py-3' : 'bg-black/95 py-5'
+      <nav translate="no" className={`notranslate fixed w-full z-50 transition-all duration-300 md:backdrop-blur-xl border-b border-white/10 ${
+        scrolled ? 'bg-black md:bg-black/85 shadow-lg shadow-black/40 py-3' : 'bg-black md:bg-black/95 py-5'
       }`}>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
       <div className="container mx-auto px-4">

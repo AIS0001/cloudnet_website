@@ -3,7 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    /* Decorative shapes that poke past the edge must never make the page wobble sideways on phones */
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
+    overflow-x: clip;
     @apply bg-white text-gray-900 font-sans;
   }
 }
@@ -42,4 +50,10 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #ea580c;
+}
+
+/* Phones: keep scrolling on the compositor and calm decorative motion */
+@media (max-width: 767px) {
+  html { scroll-behavior: auto; }
+  .animate-ping { animation-duration: 2.4s; }
 }

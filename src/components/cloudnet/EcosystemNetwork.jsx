@@ -28,7 +28,7 @@ const NodeCard = ({ product, index, delay }) => {
   return (
     <Link
       to={product.link}
-      className="group flex items-center gap-3 bg-slate-900/80 backdrop-blur border border-white/10 rounded-xl px-4 py-3 shadow-lg hover:border-primary/60 hover:shadow-primary/20 transition-all duration-300"
+      className="group flex items-center gap-3 bg-slate-900/90 md:bg-slate-900/80 md:backdrop-blur border border-white/10 rounded-xl px-4 py-3 shadow-lg hover:border-primary/60 hover:shadow-primary/20 transition-all duration-300"
     >
       <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center text-blue-300 group-hover:text-primary group-hover:scale-110 transition-all duration-300">
         <Icon size={20} />

@@ -83,7 +83,7 @@ const LoginScreen = ({ progress }) => {
           Sign in
         </motion.div>
       </div>
-      <motion.div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0f1012]/90 backdrop-blur-sm" style={{ opacity: welcome }}>
+      <motion.div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0f1012]/95 md:bg-[#0f1012]/90 md:backdrop-blur-sm" style={{ opacity: welcome }}>
         <motion.span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/40" style={{ scale: welcomeScale }}><Check size={34} className="text-white" /></motion.span>
         <p className="mt-4 text-lg font-bold text-white">Welcome back</p>
         <p className="text-xs text-slate-400">Cashier · Main counter</p>
@@ -315,10 +315,10 @@ const NightPulseProcess = () => {
 
   const current = STEPS[active]
   return (
-    <section ref={ref} className="relative h-[480vh] bg-slate-950">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden pt-20">
-        <div aria-hidden="true" className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-fuchsia-600/20 blur-[120px]" />
-        <div aria-hidden="true" className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-orange-500/20 blur-[120px]" />
+    <section ref={ref} className="relative h-[480svh] bg-slate-950">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-20">
+        <div aria-hidden="true" className="absolute -left-32 top-1/4 hidden md:block h-96 w-96 rounded-full bg-fuchsia-600/20 blur-[120px]" />
+        <div aria-hidden="true" className="absolute -right-24 bottom-0 hidden md:block h-96 w-96 rounded-full bg-orange-500/20 blur-[120px]" />
 
         <div className="container relative mx-auto grid items-center gap-4 px-4 lg:grid-cols-[1fr_auto] lg:gap-16">
           {/* Words */}

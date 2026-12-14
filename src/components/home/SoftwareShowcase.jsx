@@ -17,7 +17,7 @@ const SoftwareShowcase = () => {
 
   return (
     <section id="software" className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-slate-50 to-white py-24">
-      <div aria-hidden="true" className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-orange-200/40 blur-3xl" />
+      <div aria-hidden="true" className="absolute -top-24 right-0 hidden md:block h-72 w-72 rounded-full bg-orange-200/40 blur-3xl" />
       <div className="container relative mx-auto px-4">
         <ScrollReveal className="mx-auto mb-14 max-w-3xl text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Our software</span>
@@ -64,7 +64,7 @@ const SoftwareShowcase = () => {
 
           {/* Detail panel */}
           <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${product.gradient} p-6 text-white shadow-2xl transition-colors duration-500 sm:p-10`}>
-            <div aria-hidden="true" className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
+            <div aria-hidden="true" className="absolute -right-20 -top-20 hidden md:block h-72 w-72 rounded-full bg-white/10 blur-2xl" />
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={product.id}

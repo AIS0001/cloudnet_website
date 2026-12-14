@@ -16,6 +16,7 @@ import HardwareOffer from '../components/home/HardwareOffer'
 import PlansTeaser from '../components/home/PlansTeaser'
 import HomeCta from '../components/home/HomeCta'
 import { ScrollRocket } from '../components/home/Cosmos'
+import useIsMobile from '../lib/useIsMobile'
 
 const SectionKicker = ({ stage, label }) => (
   <ScrollReveal direction="none" className="text-center mb-4">
@@ -28,6 +29,7 @@ const SectionKicker = ({ stage, label }) => (
 )
 
 const Home = () => {
+  const isMobile = useIsMobile()
   const services = [
     {
       icon: <Code2 size={32} />,
@@ -127,15 +129,18 @@ const Home = () => {
 
       {/* CloudNet AI Engine Reveal */}
       <section className="relative py-24 bg-slate-950 overflow-hidden">
-        <video
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-          src="/videos/clario-ai-reveal.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
-        />
+        {/* The looping background video is skipped on phones: it costs battery and makes scrolling stutter */}
+        {!isMobile && (
+          <video
+            className="absolute inset-0 w-full h-full object-cover opacity-40"
+            src="/videos/clario-ai-reveal.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/70 to-slate-950" />
         <div className="container mx-auto px-4 relative">
           <SectionKicker stage="AI" />
