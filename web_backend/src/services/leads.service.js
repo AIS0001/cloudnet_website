@@ -6,6 +6,7 @@ const { bangkokToday } = require('../utils/dates');
 const { notify, adminLink } = require('./notify.service');
 const { isManager } = require('./users.service');
 const { PRODUCTS } = require('../data/products');
+const meta = require('./meta.service');
 
 const STATUSES = ['new', 'contacted', 'viewing', 'negotiation', 'won', 'lost'];
 const KINDS = ['call', 'whatsapp', 'email', 'meeting', 'viewing', 'note'];
@@ -33,6 +34,7 @@ async function createLead(input) {
     kind: 'lead', leadId: id, title: `New enquiry: ${lead.name}`,
     body: [`Phone: ${lead.phone || '-'}`, `Email: ${lead.email || '-'}`, `About: ${lead.product || lead.topic || 'general enquiry'}`, '', lead.message.slice(0, 600), '', `Open lead: ${adminLink(id)}`].join('\n'),
   });
+  meta.sendStage({ ...lead, id }, 'new'); // fire and forget
   return id;
 }
 
@@ -106,6 +108,8 @@ async function createManualLead(user, b) {
   if (assignee && assignee !== user.id) {
     await notify({ userId: assignee, kind: 'assigned', leadId: id, title: `Customer assigned to you: ${name}`, body: `${user.name} added a customer and assigned them to you.\n\nPhone: ${phone || '-'}\nEmail: ${email || '-'}\n\nOpen: ${adminLink(id)}` });
   }
+  // Manually entered customers are not ad leads, so only report them once they reach a later stage.
+  if (status !== 'new') meta.sendStage({ id, name, email, phone }, status, { value: dealValue });
   return id;
 }
 
@@ -121,6 +125,7 @@ async function setStatus(user, id, b) {
   await run('UPDATE web_leads SET status=?, deal_value=?, lost_reason=?, closed_at=? WHERE id=?', [status, dealValue, lostReason, closedAt, lead.id]);
   if (lead.status !== status) {
     await addSystemNote(lead.id, user.id, `Status changed: ${lead.status} → ${status}${dealValue ? ` (THB ${dealValue.toLocaleString('en-US')})` : ''}${lostReason ? ` – ${lostReason}` : ''}`);
+    meta.sendStage(lead, status, { value: dealValue });
   }
   if (closed) await run("UPDATE web_lead_followups SET done_at=UTC_TIMESTAMP() WHERE lead_id=? AND done_at IS NULL AND kind<>'system'", [lead.id]);
 }

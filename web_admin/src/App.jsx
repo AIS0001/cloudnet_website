@@ -16,6 +16,7 @@ import Seo from './pages/Seo';
 import Aeo from './pages/Aeo';
 import Geo from './pages/Geo';
 import Company from './pages/Company';
+import MetaAds from './pages/MetaAds';
 import Staff from './pages/Staff';
 import Jobs from './pages/Jobs';
 import JobEdit from './pages/JobEdit';
@@ -55,6 +56,7 @@ export default function App() {
         <Route path="/seo" element={manager(<Seo />)} />
         <Route path="/aeo" element={manager(<Aeo />)} />
         <Route path="/geo" element={manager(<Geo />)} />
+        <Route path="/meta" element={manager(<MetaAds />)} />
         <Route path="/company" element={manager(<Company />)} />
         <Route path="/staff" element={manager(<Staff />)} />
         <Route path="/jobs" element={manager(<Jobs />)} />

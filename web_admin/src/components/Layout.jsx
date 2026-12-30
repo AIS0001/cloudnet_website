@@ -92,6 +92,7 @@ export default function Layout() {
               {item('/jobs', 'jobs', 'Jobs / Vacancies')}
               <div className="nav-section">Manage</div>
               {item('/company', 'company', 'Company')}
+              {item('/meta', 'seo', 'Meta Ads')}
               {item('/staff', 'staff', 'Staff')}
               {item('/ai', 'ai', 'Clario Assistant')}
             </>

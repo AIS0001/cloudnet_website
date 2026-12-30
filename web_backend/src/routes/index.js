@@ -19,6 +19,7 @@ router.use('/seo', requireManager, require('./seo.routes'));
 router.use('/aeo', requireManager, require('./aeo.routes'));
 router.use('/geo', requireManager, require('./geo.routes'));
 router.use('/company', requireManager, require('./company.routes'));
+router.use('/meta', requireManager, require('./meta.routes'));
 router.use('/ai', requireManager, require('./ai.routes'));
 
 module.exports = router;

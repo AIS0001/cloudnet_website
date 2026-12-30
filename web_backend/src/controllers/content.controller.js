@@ -21,3 +21,8 @@ exports.getGeo = wrap(async (_req, res) => res.json({ settings: await geo.getGeo
 exports.saveGeo = wrap(async (req, res) => res.json({ settings: await geo.saveGeo(req.body) }));
 exports.getCompany = wrap(async (_req, res) => res.json(await company.getCompany()));
 exports.saveCompany = wrap(async (req, res) => res.json(await company.saveCompany(req.body || {})));
+
+const meta = require('../services/meta.service');
+exports.getMeta = wrap(async (_req, res) => res.json(await meta.getSettings()));
+exports.saveMeta = wrap(async (req, res) => res.json(await meta.saveSettings(req.body || {})));
+exports.testMeta = wrap(async (_req, res) => res.json({ ok: true, result: await meta.sendTest() }));
