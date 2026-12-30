@@ -34,7 +34,10 @@ const Navbar = () => {
   const resourcesSubmenu = [
     { path: '/resources/food-cost-calculator', label: t('Food Cost Calculator', 'คำนวณต้นทุนอาหาร') },
     { path: '/resources/profit-loss-calculator', label: t('Profit & Loss Calculator', 'คำนวณกำไรขาดทุน') },
+    { path: '/downloads', label: t('Downloads (Drivers & Software)', 'ดาวน์โหลด (ไดรเวอร์และซอฟต์แวร์)') },
   ]
+  // The Resources menu also holds the Downloads page, which lives outside /resources.
+  const inResources = location.pathname.includes('/resources') || location.pathname === '/downloads'
 
   const softwareSubmenu = [
     { path: '/products/nightpulse', label: 'NightPulse' },
@@ -159,10 +162,10 @@ const Navbar = () => {
 
             {/* Resources Dropdown */}
             <div className="relative group">
-              <button className={`${desktopLink(location.pathname.includes('/resources'))} flex items-center gap-1`}>
+              <button className={`${desktopLink(inResources)} flex items-center gap-1`}>
                 <span>{t('Resources', 'แหล่งข้อมูล')}</span>
                 <ChevronDown size={16} className="group-hover:rotate-180 transition-transform duration-300" />
-                <Underline active={location.pathname.includes('/resources')} />
+                <Underline active={inResources} />
               </button>
               <div className={`${dropdownPanel} w-64`}>
                 <div className={`${dropdownBox} p-2`}>
@@ -267,7 +270,7 @@ const Navbar = () => {
             {/* Mobile Resources Menu */}
             <button
               onClick={() => setIsMobileResourcesOpen(!isMobileResourcesOpen)}
-              className={`w-full ${mobileLink(location.pathname.includes('/resources'))}`}
+              className={`w-full ${mobileLink(inResources)}`}
             >
               <span>{t('Resources', 'แหล่งข้อมูล')}</span>
               <ChevronDown size={18} className={`transition-transform ${isMobileResourcesOpen ? 'rotate-180' : ''}`} />

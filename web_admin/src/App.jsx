@@ -18,6 +18,8 @@ import Geo from './pages/Geo';
 import Company from './pages/Company';
 import MetaAds from './pages/MetaAds';
 import Staff from './pages/Staff';
+import Downloads from './pages/Downloads';
+import DownloadEdit from './pages/DownloadEdit';
 import Jobs from './pages/Jobs';
 import JobEdit from './pages/JobEdit';
 import AiAssistant from './pages/AiAssistant';
@@ -59,6 +61,9 @@ export default function App() {
         <Route path="/meta" element={manager(<MetaAds />)} />
         <Route path="/company" element={manager(<Company />)} />
         <Route path="/staff" element={manager(<Staff />)} />
+        <Route path="/downloads" element={manager(<Downloads />)} />
+        <Route path="/downloads/new" element={manager(<DownloadEdit />)} />
+        <Route path="/downloads/:id" element={manager(<DownloadEdit />)} />
         <Route path="/jobs" element={manager(<Jobs />)} />
         <Route path="/jobs/new" element={manager(<JobEdit />)} />
         <Route path="/jobs/:id" element={manager(<JobEdit />)} />

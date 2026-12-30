@@ -164,6 +164,25 @@ const TABLES = [
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX (status, closing_date)
   ) CHARACTER SET utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS web_downloads (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(160) NOT NULL,
+    description VARCHAR(600) NULL,
+    category VARCHAR(40) NOT NULL DEFAULT 'Software',
+    platform ENUM('windows','linux','macos','android','ios','any') NOT NULL DEFAULT 'windows',
+    version VARCHAR(40) NULL,
+    file_name VARCHAR(255) NULL,
+    stored_name VARCHAR(80) NULL,
+    file_size BIGINT UNSIGNED NULL,
+    sha256 CHAR(64) NULL,
+    external_url VARCHAR(500) NULL,
+    status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+    download_count INT UNSIGNED NOT NULL DEFAULT 0,
+    created_by INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX (status, platform)
+  ) CHARACTER SET utf8mb4`,
 ];
 const ALTERS = [];
 

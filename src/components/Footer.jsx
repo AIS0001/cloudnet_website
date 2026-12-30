@@ -74,6 +74,7 @@ const COMPANY_LINKS = [
   ['/services', 'Services'],
   ['/services/private-server', 'Private Server Setup'],
   ['/portfolio', 'Portfolio'],
+  ['/downloads', 'Downloads'],
   ['/jobs-vacancy', 'Careers'],
   ['/freelancer-reseller-program', 'Reseller Program'],
   ['/resources/food-cost-calculator', 'Food Cost Calculator'],

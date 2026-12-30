@@ -3,6 +3,7 @@
 const BASE = (import.meta.env.VITE_WEB_API_URL || '').replace(/\/+$/, '')
 
 export const webEnabled = Boolean(BASE)
+export const webBase = BASE
 
 export async function webFetch(path, { method = 'GET', body, headers = {}, keepalive } = {}) {
   const res = await fetch(`${BASE}/api/public${path}`, {

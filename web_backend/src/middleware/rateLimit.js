@@ -18,6 +18,7 @@ module.exports = {
   adminAi: limit(150, 60, 'Hourly AI limit reached.'),
   track: limit(120, 1),
   publicLead: limit(6, 60),
+  download: limit(60, 60, 'Too many downloads from this address. Please try again later.'),
   // Website AI chat.
   chatStart: limit(limits.chatStartsPerIpDay, DAY, 'You have started too many chats today. Please use the contact page.'),
   chatMessage: [

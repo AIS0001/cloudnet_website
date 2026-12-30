@@ -19,6 +19,7 @@ const PATHS = {
   staff: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.600',
   ai: 'M12 3l1.8 4.7L18.5 9.500l-4.7 1.8L12 16l-1.8-4.7L5.500 9.500l4.7-1.8zM18 15l.9 2.100L21 18l-2.100.9L18 21l-.9-2.100L15 18l2.100-.9z',
   jobs: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18M11 13h2',
+  download: 'M12 3v12M7 10l5 5 5-5M4 20h16',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
 };
 export function Icon({ name }) {
@@ -90,6 +91,7 @@ export default function Layout() {
               {item('/aeo', 'aeo', 'AEO')}
               {item('/geo', 'geo', 'GEO')}
               {item('/jobs', 'jobs', 'Jobs / Vacancies')}
+              {item('/downloads', 'download', 'Downloads')}
               <div className="nav-section">Manage</div>
               {item('/company', 'company', 'Company')}
               {item('/meta', 'seo', 'Meta Ads')}

@@ -28,3 +28,13 @@ export const flag = (c) => (/^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(..
 export const place = (v) => [v.city, countryName(v.country)].filter(Boolean).join(', ') || 'Unknown location';
 export const duration = (s) => (!s ? '—' : s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`);
 export const digits = (v) => String(v || '').replace(/\D/g, '');
+
+export const fileSize = (n) => {
+  if (n === null || n === undefined || n === '') return '—';
+  const u = ['B', 'KB', 'MB', 'GB'];
+  let i = 0;
+  let v = Number(n);
+  while (v >= 1024 && i < u.length - 1) { v /= 1024; i += 1; }
+  return `${v.toFixed(v >= 100 || i === 0 ? 0 : 1)} ${u[i]}`;
+};
+export const PLATFORM_LABELS = { windows: 'Windows', linux: 'Linux', macos: 'macOS', android: 'Android', ios: 'iOS', any: 'All / other' };

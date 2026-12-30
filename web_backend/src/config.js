@@ -29,6 +29,9 @@ const config = {
     // The server's certificate is usually self-signed, so it is not verified.
     ...(env('DB_SSL') === 'true' && { ssl: { rejectUnauthorized: false } }),
   },
+  // Where uploaded downloads (drivers, software) are kept. Put this OUTSIDE the app folder on a server so a redeploy never touches it.
+  uploadsDir: path.resolve(env('UPLOAD_DIR') || path.join(__dirname, '..', 'uploads')),
+  uploadMaxMb: num('UPLOAD_MAX_MB', 1024),
   jwtSecret: env('JWT_SECRET'),
   jwtExpiresIn: env('JWT_EXPIRES_IN', '12h'),
   admin: { email: env('ADMIN_EMAIL').toLowerCase(), password: process.env.ADMIN_PASSWORD || '' },

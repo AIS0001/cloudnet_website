@@ -55,6 +55,13 @@
   </url>
 
   <url>
+    <loc>https://www.cloudnetsoftwares.com/downloads</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://www.cloudnetsoftwares.com/jobs-vacancy</loc>
     <lastmod>2026-06-10</lastmod>
     <changefreq>weekly</changefreq>

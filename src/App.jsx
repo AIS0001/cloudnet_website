@@ -32,6 +32,7 @@ const POSMachine = lazy(() => import('./pages/POSMachine'))
 const KioskMachine = lazy(() => import('./pages/KioskMachine'))
 const JobsVacancy = lazy(() => import('./pages/JobsVacancy'))
 const JobDetail = lazy(() => import('./pages/JobDetail'))
+const Downloads = lazy(() => import('./pages/Downloads'))
 const FreelancerResellerProgram = lazy(() => import('./pages/FreelancerResellerProgram'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const AccessGateSystem = lazy(() => import('./pages/AccessGateSystem'))
@@ -78,6 +79,7 @@ const AnimatedRoutes = () => {
         <Route path="/services" element={page(<Services />)} />
         <Route path="/services/private-server" element={page(<PrivateServer />)} />
         <Route path="/portfolio" element={page(<Portfolio />)} />
+        <Route path="/downloads" element={page(<Downloads />)} />
         <Route path="/jobs-vacancy" element={page(<JobsVacancy />)} />
         <Route path="/jobs-vacancy/:slug" element={page(<JobDetail />)} />
         <Route path="/contact" element={page(<Contact />)} />
